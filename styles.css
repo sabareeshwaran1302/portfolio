@@ -1,2 +1,33 @@
 /* Sabareeshwaran V — portfolio
    Paper, ink and one accent. No template in sight. */
+
+:root {
+  --paper: #f1ebdf;
+  --paper-2: #e9e1d1;
+  --ink: #17140f;
+  --muted: #6e6555;
+  --line: #c9bea9;
+  --accent: #c8431f;
+  --accent-dark: #9e3214;
+  --green: #1e4d3e;
+  --mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif: "Fraunces", Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: var(--accent); color: var(--paper); }
+
+a { color: inherit; }
+
