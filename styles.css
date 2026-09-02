@@ -31,3 +31,21 @@ body {
 
 a { color: inherit; }
 
+/* ---------- Top bar ---------- */
+.top {
+  display: flex; align-items: center; gap: 24px;
+  padding: 14px clamp(18px, 4vw, 56px);
+  background: var(--paper);
+}
+.mark {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  line-height: 1;
+}
+.mark span { color: var(--accent); }
+.nav { display: flex; gap: 22px; margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
+.nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+
