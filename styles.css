@@ -49,3 +49,55 @@ a { color: inherit; }
 .nav { display: flex; gap: 22px; margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 .nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 
+/* ---------- Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(44px, 7vw, 96px) clamp(18px, 4vw, 56px) clamp(56px, 7vw, 104px);
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+.kicker {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  display: flex; align-items: center; gap: 10px;
+  flex-wrap: wrap;
+  margin: 0 0 20px;
+}
+.dot-live {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(30, 77, 62, 0.18);
+  flex: none;
+}
+h1 {
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: clamp(46px, 7.4vw, 104px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 0 0 26px;
+  font-variation-settings: "opsz" 120, "SOFT" 20;
+}
+.h1-small {
+  display: block;
+  font-family: var(--mono);
+  font-size: clamp(12px, 1.3vw, 15px);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+  line-height: 1;
+}
+.lede {
+  font-size: clamp(18px, 1.8vw, 22px);
+  line-height: 1.5;
+  color: #2c261d;
+  margin: 0 0 32px;
+}
