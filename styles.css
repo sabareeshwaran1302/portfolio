@@ -101,3 +101,22 @@ h1 {
   color: #2c261d;
   margin: 0 0 32px;
 }
+/* ---------- Ticker ---------- */
+.ticker {
+  background: var(--ink);
+  color: var(--paper);
+  overflow: hidden;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  padding: 12px 0;
+}
+.ticker-track {
+  display: flex; gap: 26px; width: max-content;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: slide 28s linear infinite;
+}
+@keyframes slide { to { transform: translateX(-50%); } }
+
