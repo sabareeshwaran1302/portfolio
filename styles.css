@@ -186,3 +186,14 @@ h2 {
 .l-score small { font-family: var(--mono); font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 6px; }
 .l-note { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
 
+/* ---------- Contact ---------- */
+.contact { padding-bottom: clamp(70px, 9vw, 130px); }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+.contact-big { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 46px); font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; margin: 0 0 16px; max-width: 18ch; }
+.contact-sub { color: var(--muted); margin: 0; max-width: 40ch; }
+.contact-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.contact-list li { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid var(--line); }
+.c-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.09em; color: var(--muted); }
+.contact-list a { text-decoration: none; font-size: 17px; border-bottom: 1.5px solid transparent; word-break: break-word; }
+.contact-list a:hover, .contact-list a:focus-visible { border-bottom-color: var(--accent); color: var(--accent-dark); }
+
