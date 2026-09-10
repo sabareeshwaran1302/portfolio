@@ -38,4 +38,16 @@
     p.textContent = text;
     body.appendChild(p);
   }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var raw = input.value.trim();
+    input.value = "";
+    if (!raw) return;
+    addLine(raw, "", true);
+
+    var name = raw.toLowerCase().split(/\s+/)[0];
+    var fn = commands[name];
+    if (fn) fn().forEach(function (line) { addLine(line.text, line.cls, false); });
+  });
 })();
