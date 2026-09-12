@@ -48,6 +48,10 @@
 
     var name = raw.toLowerCase().split(/\s+/)[0];
     var fn = commands[name];
-    if (fn) fn().forEach(function (line) { addLine(line.text, line.cls, false); });
+    if (!fn) {
+      addLine('command not found: "' + name + '". type help for the list.', "warn");
+    } else {
+      fn().forEach(function (line) { addLine(line.text, line.cls, false); });
+    }
   });
 })();
