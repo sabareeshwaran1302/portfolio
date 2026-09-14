@@ -101,6 +101,24 @@ h1 {
   color: #2c261d;
   margin: 0 0 32px;
 }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 26px; }
+.btn {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  padding: 13px 24px;
+  border: 1.5px solid var(--ink);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.btn-ink { background: var(--ink); color: var(--paper); }
+.hero-links { display: flex; gap: 22px; font-family: var(--mono); font-size: 13.5px; }
+.hero-links a { text-decoration: none; border-bottom: 1.5px solid var(--line); padding-bottom: 2px; }
+
+.hero-right { position: relative; }
+
+/* Stamp */
 /* ---------- Ticker ---------- */
 .ticker {
   background: var(--ink);
