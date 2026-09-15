@@ -48,6 +48,7 @@ a { color: inherit; }
 .mark span { color: var(--accent); }
 .nav { display: flex; gap: 22px; margin-left: auto; font-family: var(--mono); font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase; }
 .nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.nav a:hover, .nav a:focus-visible { border-bottom-color: var(--accent); }
 
 /* ---------- Hero ---------- */
 .hero {
