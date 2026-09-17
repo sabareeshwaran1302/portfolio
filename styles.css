@@ -229,4 +229,5 @@ h2 {
   background: var(--paper-2);
 }
 .foot a { text-decoration: none; color: var(--ink); }
+.foot a:hover { color: var(--accent-dark); }
 
