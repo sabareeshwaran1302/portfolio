@@ -33,6 +33,13 @@ body {
 
 a { color: inherit; }
 
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper);
+  padding: 10px 16px; z-index: 100;
+}
+.skip:focus { left: 12px; top: 12px; }
+
 /* ---------- Top bar ---------- */
 .top {
   display: flex; align-items: center; gap: 24px;
