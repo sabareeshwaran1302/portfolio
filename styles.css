@@ -110,6 +110,7 @@ h1 {
 .lede {
   font-size: clamp(18px, 1.8vw, 22px);
   line-height: 1.5;
+  max-width: 34ch;
   color: #2c261d;
   margin: 0 0 32px;
 }
