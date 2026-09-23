@@ -22,6 +22,10 @@ html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(23, 20, 15, 0.055) 1px, transparent 1px),
+    linear-gradient(rgba(23, 20, 15, 0.028) 1px, transparent 1px);
+  background-size: 22px 22px, 100% 34px;
   color: var(--ink);
   font-family: var(--sans);
   font-size: 17px;
