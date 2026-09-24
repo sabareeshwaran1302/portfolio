@@ -256,3 +256,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   outline-offset: 3px;
 }
 
+/* ---------- Responsive ---------- */
+@media (max-width: 420px) {
+  .nav { gap: 11px; font-size: 10.5px; letter-spacing: 0.02em; }
+  .hero-actions .btn { padding: 11px 18px; }
+  .fact { grid-template-columns: 92px 1fr; }
+  .contact-list li { grid-template-columns: 78px 1fr; }
+}
