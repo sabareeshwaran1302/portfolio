@@ -257,6 +257,13 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 /* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-right { max-width: 560px; margin-top: 12px; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .clock { display: none; }
+}
+
 @media (max-width: 420px) {
   .nav { gap: 11px; font-size: 10.5px; letter-spacing: 0.02em; }
   .hero-actions .btn { padding: 11px 18px; }
