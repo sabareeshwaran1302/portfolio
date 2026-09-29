@@ -29,10 +29,18 @@
   var input = document.getElementById("termInput");
   if (!body || !form || !input) return;
 
+  function scrollToId(id) {
+    var target = document.getElementById(id);
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
   var commands = {
     help: function () {
       return [
-        { text: "whoami    short intro", cls: "out" }
+        { text: "whoami    short intro", cls: "out" },
+        { text: "projects  jump to selected work", cls: "out" },
+        { text: "marks     jump to grades", cls: "out" },
+        { text: "contact   how to reach me", cls: "out" }
       ];
     },
     whoami: function () {
@@ -41,6 +49,21 @@
         { text: "2nd year B.E. CSE, Madras Institute of Technology, Chrompet", cls: "out" },
         { text: "Chennai, India. Backend and databases. Currently CGPA 8.9.", cls: "out" }
       ];
+    },
+    projects: function () {
+      scrollToId("work");
+      return [{ text: "opening work section...", cls: "dim" }];
+    },
+    marks: function () {
+      scrollToId("marks");
+      return [
+        { text: "10th: 489/500  |  12th: 590/600", cls: "out" },
+        { text: "Sem 1: 8.8    |  Sem 2: 9.0    |  CGPA: 8.9", cls: "out" }
+      ];
+    },
+    contact: function () {
+      scrollToId("contact");
+      return [{ text: "mail: sabareeshwaran2568@gmail.com", cls: "out" }, { text: "opening contact section...", cls: "dim" }];
     },
     clear: function () {
       body.innerHTML = "";
