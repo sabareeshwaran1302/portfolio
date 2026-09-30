@@ -40,7 +40,9 @@
         { text: "whoami    short intro", cls: "out" },
         { text: "projects  jump to selected work", cls: "out" },
         { text: "marks     jump to grades", cls: "out" },
-        { text: "contact   how to reach me", cls: "out" }
+        { text: "contact   how to reach me", cls: "out" },
+        { text: "stack     what I build with", cls: "out" },
+        { text: "sudo      try it", cls: "dim" }
       ];
     },
     whoami: function () {
@@ -65,10 +67,16 @@
       scrollToId("contact");
       return [{ text: "mail: sabareeshwaran2568@gmail.com", cls: "out" }, { text: "opening contact section...", cls: "dim" }];
     },
+    stack: function () {
+      return [{ text: "Python, TypeScript, Java, C++", cls: "out" }, { text: "PostgreSQL, FastAPI, React, Redis, Docker", cls: "out" }];
+    },
     clear: function () {
       body.innerHTML = "";
       return [];
     },
+    sudo: function () {
+      return [{ text: "no root for guests. nice try.", cls: "warn" }];
+    }
   };
 
   function addLine(text, cls, isCmd) {
