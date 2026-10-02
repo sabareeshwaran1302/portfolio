@@ -100,5 +100,6 @@
     } else {
       fn().forEach(function (line) { addLine(line.text, line.cls, false); });
     }
+    body.scrollTop = body.scrollHeight;
   });
 })();
