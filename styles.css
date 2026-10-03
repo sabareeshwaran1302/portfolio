@@ -136,6 +136,17 @@ h1 {
 
 .hero-right { position: relative; }
 
+.scribble {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 15px;
+  margin: 16px 6px 0;
+  transform: rotate(-1deg);
+  display: inline-block;
+}
+
 /* Stamp */
 /* ---------- Ticker ---------- */
 .ticker {
@@ -269,6 +280,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .top { gap: 12px; }
   .nav { gap: 14px; font-size: 11.5px; }
   .ledger-row { grid-template-columns: 1fr auto; }
+  .scribble { font-size: 14px; }
   .l-note { grid-column: 1 / -1; text-align: left; }
   .term { transform: none; }
 }
