@@ -136,6 +136,26 @@ h1 {
 
 .hero-right { position: relative; }
 
+/* Stamp */
+.stamp {
+  position: absolute;
+  top: -38px; right: -8px;
+  width: 104px; height: 104px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  background: var(--paper);
+  z-index: 2;
+}
+.stamp-year { font-size: 13px; letter-spacing: 0.06em; }
+
 .scribble {
   font-family: var(--serif);
   font-style: italic;
@@ -271,6 +291,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; }
   .hero-right { max-width: 560px; margin-top: 12px; }
+  .stamp { top: -30px; right: 4px; width: 90px; height: 90px; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
 }
@@ -279,6 +300,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   body { font-size: 16px; }
   .top { gap: 12px; }
   .nav { gap: 14px; font-size: 11.5px; }
+  .stamp { top: 12px; right: 14px; width: 68px; height: 68px; font-size: 8px; }
+  .stamp-year { font-size: 11px; }
   .ledger-row { grid-template-columns: 1fr auto; }
   .scribble { font-size: 14px; }
   .l-note { grid-column: 1 / -1; text-align: left; }
