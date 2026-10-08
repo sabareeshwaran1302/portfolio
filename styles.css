@@ -153,6 +153,7 @@ h1 {
   letter-spacing: 0.14em;
   line-height: 1.5;
   background: var(--paper);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 4px rgba(200, 67, 31, 0.55);
   z-index: 2;
 }
 .stamp-year { font-size: 13px; letter-spacing: 0.06em; }
