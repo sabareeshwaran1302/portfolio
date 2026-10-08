@@ -1,4 +1,4 @@
-/* Small bits of life: reveal on scroll and the console. */
+/* Small bits of life: clock, reveal on scroll, and the console. */
 
 (function () {
   "use strict";
@@ -6,6 +6,18 @@
   // Footer year
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  // Chennai clock (IST, UTC+5:30)
+  var clockEl = document.getElementById("clock");
+  function tick() {
+    if (!clockEl) return;
+    var now = new Date();
+    var ist = new Date(now.getTime() + (now.getTimezoneOffset() + 330) * 60000);
+    var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+    clockEl.textContent = pad(ist.getHours()) + ":" + pad(ist.getMinutes()) + ":" + pad(ist.getSeconds());
+  }
+  tick();
+  setInterval(tick, 1000);
 
   // Reveal on scroll
   var items = document.querySelectorAll(".reveal");
