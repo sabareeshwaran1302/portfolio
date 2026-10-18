@@ -161,6 +161,22 @@ h1 {
 }
 .stamp-year { font-size: 13px; letter-spacing: 0.06em; }
 
+/* Terminal */
+.term {
+  background: #14120e;
+  color: #e7e0cf;
+  border-radius: 10px;
+  font-family: var(--mono);
+  font-size: 13.5px;
+  line-height: 1.65;
+  box-shadow: 10px 12px 0 rgba(23, 20, 15, 0.12), 0 24px 48px -20px rgba(23, 20, 15, 0.4);
+  overflow: hidden;
+  transform: rotate(-1.1deg);
+  transition: transform 0.35s ease;
+  border: 1px solid #2c2820;
+}
+.term:hover { transform: rotate(0deg); }
+
 .scribble {
   font-family: var(--serif);
   font-style: italic;
