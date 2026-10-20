@@ -202,6 +202,19 @@ h1 {
 .term-body .ok { color: #9fd0a9; }
 .term-body .warn { color: #f0a58b; }
 .term-body b { color: #ffd9a8; font-weight: 500; }
+.term-form {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 18px 16px;
+  border-top: 1px dashed #2f2a22;
+}
+.prompt { color: #7f9a8c; font-size: 13px; white-space: nowrap; user-select: none; }
+#termInput {
+  flex: 1; min-width: 0;
+  background: transparent; border: 0; outline: 0;
+  color: #e7e0cf; font-family: var(--mono); font-size: 13.5px;
+  caret-color: #f4b78a;
+}
+#termInput::placeholder { color: #5f594b; }
 
 .scribble {
   font-family: var(--serif);
