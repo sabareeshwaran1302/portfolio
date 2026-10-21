@@ -288,10 +288,11 @@ h2 {
   padding: 6px 10px 0 0;
   color: var(--accent);
 }
-.facts { align-self: start; }
+.facts { border-top: 1px solid var(--line); align-self: start; }
 .fact {
   display: grid; grid-template-columns: 110px 1fr; gap: 12px;
   padding: 13px 0;
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
 .fact-k { font-family: var(--mono); font-size: 11.5px; }
