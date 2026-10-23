@@ -295,7 +295,7 @@ h2 {
   border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
-.fact-k { font-family: var(--mono); font-size: 11.5px; }
+.fact-k { font-family: var(--mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); padding-top: 2px; }
 
 /* ---------- Marks ---------- */
 .marks { position: relative; }
