@@ -245,6 +245,7 @@ h1 {
   text-transform: uppercase;
   animation: slide 28s linear infinite;
 }
+.ticker-track span:nth-child(even) { color: var(--accent); font-size: 10px; align-self: center; }
 @keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- Sections ---------- */
