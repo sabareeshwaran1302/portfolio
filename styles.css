@@ -322,6 +322,7 @@ h2 {
 .ledger-row.total .l-name { color: #bfb6a2; }
 .ledger-row.total .l-score { color: var(--paper); }
 .ledger-row.total .l-score small, .ledger-row.total .l-note { color: #bfb6a2; }
+.marks-note { font-family: var(--serif); font-style: italic; color: var(--muted); margin-top: 18px; font-size: 15px; }
 
 /* ---------- Contact ---------- */
 .contact { padding-bottom: clamp(70px, 9vw, 130px); }
