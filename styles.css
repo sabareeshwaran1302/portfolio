@@ -322,7 +322,8 @@ h2 {
   line-height: 1.05;
   margin: 0;
 }
-.project h3 a { text-decoration: none; }
+.project h3 a { text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 0% 2px; background-repeat: no-repeat; background-position: 0 96%; transition: background-size 0.3s ease; }
+.project h3 a:hover, .project h3 a:focus-visible { background-size: 100% 2px; }
 .p-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; white-space: nowrap; }
 .p-desc { margin: 0 0 18px 72px; max-width: 68ch; color: #2a241b; }
 .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-left: 72px; flex-wrap: wrap; }
