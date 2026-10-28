@@ -326,6 +326,7 @@ h2 {
 .project h3 a:hover, .project h3 a:focus-visible { background-size: 100% 2px; }
 .p-tag { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; white-space: nowrap; }
 .p-desc { margin: 0 0 18px 72px; max-width: 68ch; color: #2a241b; }
+.p-desc code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 2px 6px; border-radius: 4px; }
 .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-left: 72px; flex-wrap: wrap; }
 .p-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .p-link { font-family: var(--mono); font-size: 13px; font-weight: 500; text-decoration: none; color: var(--accent-dark); border-bottom: 1.5px solid transparent; }
