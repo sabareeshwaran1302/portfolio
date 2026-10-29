@@ -330,6 +330,7 @@ h2 {
 .p-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-left: 72px; flex-wrap: wrap; }
 .p-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .p-link { font-family: var(--mono); font-size: 13px; font-weight: 500; text-decoration: none; color: var(--accent-dark); border-bottom: 1.5px solid transparent; }
+.p-link:hover, .p-link:focus-visible { border-bottom-color: var(--accent); }
 
 .shelf {
   margin-top: 48px;
