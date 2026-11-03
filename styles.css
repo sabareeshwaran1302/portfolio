@@ -133,6 +133,7 @@ h1 {
 }
 .btn-ink { background: var(--ink); color: var(--paper); }
 .btn-ink:hover, .btn-ink:focus-visible { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
+.btn-line { background: rgba(241, 235, 223, 0.6); }
 .btn-line:hover, .btn-line:focus-visible { background: var(--ink); color: var(--paper); transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--accent); }
 .hero-links { display: flex; gap: 22px; font-family: var(--mono); font-size: 13.5px; }
 .hero-links a { text-decoration: none; border-bottom: 1.5px solid var(--line); padding-bottom: 2px; transition: border-color 0.15s; }
