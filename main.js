@@ -116,4 +116,72 @@
   resize();
   window.addEventListener("resize", resize);
 
+  var yaw = 0.4;
+  var last = performance.now();
+
+  function render(nowMs) {
+    var dt = Math.min((nowMs - last) / 1000, 0.05);
+    last = nowMs;
+
+    if (W > 0 && H > 0) {
+      ctx.clearRect(0, 0, W, H);
+
+      yaw += dt * 0.28;
+
+      var cx = W * 0.72;
+      var cy = H * 0.5;
+      var R = Math.min(W * 0.19, H * 0.36);
+      if (R < 40) R = 40;
+
+      var yawNow = yaw;
+      var cosY = Math.cos(yawNow), sinY = Math.sin(yawNow);
+
+      var fov = 560;
+      var projected = new Array(pts.length);
+
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        // rotate around Y
+        var x1 = p.x * cosY - p.z * sinY;
+        var z1 = p.x * sinY + p.z * cosY;
+
+        var scale = fov / (fov + z1 * R);
+        projected[i] = {
+          x: cx + x1 * R * scale,
+          y: cy + p.y * R * scale,
+          z: z1,
+          scale: scale
+        };
+      }
+
+      // Lines first (behind dots)
+      ctx.lineWidth = 1;
+      for (var l = 0; l < links.length; l++) {
+        var a = projected[links[l][0]];
+        var b = projected[links[l][1]];
+        var depth = (a.z + b.z) * 0.5;
+        var alpha = 0.16 - depth * 0.09;
+        if (alpha < 0.025) continue;
+        ctx.strokeStyle = "rgba(" + INK + ", " + alpha.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+
+      // Dots
+      for (var d = 0; d < pts.length; d++) {
+        var q = projected[d];
+        ctx.fillStyle = "rgba(" + INK + ", 0.7)";
+        ctx.beginPath();
+        ctx.arc(q.x, q.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+
+      }
+
+    }
+
+    requestAnimationFrame(render);
+  }
+  requestAnimationFrame(render);
 })();
