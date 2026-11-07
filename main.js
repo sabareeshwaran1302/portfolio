@@ -172,7 +172,12 @@
       // Dots
       for (var d = 0; d < pts.length; d++) {
         var q = projected[d];
-        ctx.fillStyle = "rgba(" + INK + ", 0.7)";
+        var ring = pts[d].ring;
+        var color = INK;
+        if (ring === 2) color = ACCENT;
+        else if (ring === 0 || ring === 4) color = GREEN;
+
+        ctx.fillStyle = "rgba(" + color + ", 0.7)";
         ctx.beginPath();
         ctx.arc(q.x, q.y, 2.2, 0, Math.PI * 2);
         ctx.fill();
