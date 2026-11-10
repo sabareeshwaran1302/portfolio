@@ -119,6 +119,20 @@
   var yaw = 0.4;
   var last = performance.now();
 
+  hero.addEventListener("pointerdown", function (e) {
+    // Ignore clicks on buttons and links
+    if (e.target && e.target.closest && e.target.closest("a, button")) return;
+    burst();
+  });
+
+  function burst() {
+    var t = performance.now() / 1000;
+    for (var i = 0; i < pts.length; i++) {
+      pts[i].amp = 0.12 + Math.random() * 0.24;
+      pts[i].phase = t;
+    }
+  }
+
   function render(nowMs) {
     var dt = Math.min((nowMs - last) / 1000, 0.05);
     last = nowMs;
@@ -137,18 +151,28 @@
       var cosY = Math.cos(yawNow), sinY = Math.sin(yawNow);
 
       var fov = 560;
+      var t = nowMs / 1000;
       var projected = new Array(pts.length);
 
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
+        var rad = 1;
+
+        // shockwave after a click
+        if (p.amp > 0.001) {
+          var age = t - p.phase;
+          var wave = p.amp * Math.exp(-age * 2.6) * Math.cos(age * 11);
+          rad += wave;
+          if (Math.abs(wave) < 0.002 && age > 1.5) p.amp = 0;
+        }
         // rotate around Y
         var x1 = p.x * cosY - p.z * sinY;
         var z1 = p.x * sinY + p.z * cosY;
 
         var scale = fov / (fov + z1 * R);
         projected[i] = {
-          x: cx + x1 * R * scale,
-          y: cy + p.y * R * scale,
+          x: cx + x1 * R * rad * scale,
+          y: cy + p.y * R * rad * scale,
           z: z1,
           scale: scale
         };
