@@ -116,9 +116,29 @@
   resize();
   window.addEventListener("resize", resize);
 
+  // Pointer state, relative to the canvas
+  var pointer = { x: -9999, y: -9999, nx: 0, ny: 0, active: false };
+  var tiltX = 0, tiltY = 0;
   var yaw = 0.4;
   var last = performance.now();
 
+  function readPointer(clientX, clientY) {
+    var rect = canvas.getBoundingClientRect();
+    pointer.x = clientX - rect.left;
+    pointer.y = clientY - rect.top;
+    pointer.nx = (pointer.x / W - 0.5) * 2;
+    pointer.ny = (pointer.y / H - 0.5) * 2;
+    pointer.active = true;
+  }
+
+  hero.addEventListener("pointermove", function (e) {
+    readPointer(e.clientX, e.clientY);
+  });
+  hero.addEventListener("pointerleave", function () {
+    pointer.active = false;
+    pointer.nx = 0;
+    pointer.ny = 0;
+  });
   hero.addEventListener("pointerdown", function (e) {
     // Ignore clicks on buttons and links
     if (e.target && e.target.closest && e.target.closest("a, button")) return;
@@ -140,6 +160,11 @@
     if (W > 0 && H > 0) {
       ctx.clearRect(0, 0, W, H);
 
+      // Smooth tilt toward pointer
+      var tX = pointer.active ? pointer.ny * 0.75 : 0;
+      var tY = pointer.active ? pointer.nx * 1.1 : 0;
+      tiltX += (tX - tiltX) * Math.min(1, dt * 4);
+      tiltY += (tY - tiltY) * Math.min(1, dt * 4);
       yaw += dt * 0.28;
 
       var cx = W * 0.72;
@@ -147,8 +172,10 @@
       var R = Math.min(W * 0.19, H * 0.36);
       if (R < 40) R = 40;
 
-      var yawNow = yaw;
+      var yawNow = yaw + tiltY;
+      var pitch = tiltX * 0.7;
       var cosY = Math.cos(yawNow), sinY = Math.sin(yawNow);
+      var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
 
       var fov = 560;
       var t = nowMs / 1000;
@@ -165,15 +192,17 @@
           rad += wave;
           if (Math.abs(wave) < 0.002 && age > 1.5) p.amp = 0;
         }
-        // rotate around Y
+        // rotate around Y then X
         var x1 = p.x * cosY - p.z * sinY;
         var z1 = p.x * sinY + p.z * cosY;
+        var y2 = p.y * cosP - z1 * sinP;
+        var z2 = p.y * sinP + z1 * cosP;
 
-        var scale = fov / (fov + z1 * R);
+        var scale = fov / (fov + z2 * R);
         projected[i] = {
           x: cx + x1 * R * rad * scale,
-          y: cy + p.y * R * rad * scale,
-          z: z1,
+          y: cy + y2 * R * rad * scale,
+          z: z2,
           scale: scale
         };
       }
