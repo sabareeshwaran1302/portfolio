@@ -172,6 +172,10 @@
       var R = Math.min(W * 0.19, H * 0.36);
       if (R < 40) R = 40;
 
+      // Slight parallax drift of the whole object
+      cx += pointer.active ? -pointer.nx * 10 : 0;
+      cy += pointer.active ? -pointer.ny * 10 : 0;
+
       var yawNow = yaw + tiltY;
       var pitch = tiltX * 0.7;
       var cosY = Math.cos(yawNow), sinY = Math.sin(yawNow);
@@ -228,18 +232,35 @@
         var front = (q.z + 1) / 2; // 0 back, 1 front
         var r = (1.3 + front * 2.3) * q.scale;
 
+        // highlight dots near the pointer
+        var near = 0;
+        if (pointer.active) {
+          var dx = q.x - pointer.x;
+          var dy = q.y - pointer.y;
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          near = Math.max(0, 1 - dist / 120);
+          r += near * 2.4;
+        }
+
         var ring = pts[d].ring;
         var color = INK;
         if (ring === 2) color = ACCENT;
         else if (ring === 0 || ring === 4) color = GREEN;
 
-        var op = 0.25 + front * 0.65;
+        var op = 0.25 + front * 0.65 + near * 0.3;
         if (op > 1) op = 1;
         ctx.fillStyle = "rgba(" + color + ", " + op.toFixed(3) + ")";
         ctx.beginPath();
         ctx.arc(q.x, q.y, r, 0, Math.PI * 2);
         ctx.fill();
 
+        if (near > 0.35) {
+          ctx.strokeStyle = "rgba(" + ACCENT + ", " + (near * 0.45).toFixed(3) + ")";
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(q.x, q.y, r + 5, 0, Math.PI * 2);
+          ctx.stroke();
+        }
       }
 
     }
