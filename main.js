@@ -266,6 +266,27 @@
         }
       }
 
+      // Orbiting satellites
+      var fov2 = fov;
+      for (var s = 0; s < satellites.length; s++) {
+        var sat = satellites[s];
+        sat.angle += dt * sat.speed;
+        var sx = Math.cos(sat.angle) * sat.radius;
+        var sz = Math.sin(sat.angle) * sat.radius;
+        var sy = Math.sin(sat.angle * 1.6 + s) * sat.tilt * 0.55;
+        var xr = sx * Math.cos(yawNow * 0.6) - sz * Math.sin(yawNow * 0.6);
+        var zr = sx * Math.sin(yawNow * 0.6) + sz * Math.cos(yawNow * 0.6);
+        var sc = fov2 / (fov2 + zr * R);
+        var px = cx + xr * R * sc;
+        var py = cy + (sy * cosP - zr * sinP * 0.4) * R * sc;
+        var a2 = 0.85 * (0.55 + (zr + 1) * 0.25);
+        if (a2 <= 0) continue;
+        ctx.fillStyle = "rgba(" + sat.color + ", " + a2.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(sat.size * sc, 0.6), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
     }
 
     requestAnimationFrame(render);
