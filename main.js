@@ -196,6 +196,9 @@
           rad += wave;
           if (Math.abs(wave) < 0.002 && age > 1.5) p.amp = 0;
         }
+        // gentle breathing
+        rad += Math.sin(t * 0.9 + p.seed) * 0.015;
+
         // rotate around Y then X
         var x1 = p.x * cosY - p.z * sinY;
         var z1 = p.x * sinY + p.z * cosY;
