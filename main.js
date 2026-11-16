@@ -292,6 +292,11 @@
         }
       }
 
+      // soft shadow beneath
+      ctx.fillStyle = "rgba(" + INK + ", 0.06)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + R * 1.28, R * 0.72, R * 0.12, 0, 0, Math.PI * 2);
+      ctx.fill();
     }
 
     requestAnimationFrame(render);
