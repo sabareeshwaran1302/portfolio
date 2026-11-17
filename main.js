@@ -4,6 +4,8 @@
 (function () {
   "use strict";
 
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   // Footer year
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -165,7 +167,7 @@
       var tY = pointer.active ? pointer.nx * 1.1 : 0;
       tiltX += (tX - tiltX) * Math.min(1, dt * 4);
       tiltY += (tY - tiltY) * Math.min(1, dt * 4);
-      yaw += dt * 0.28;
+      if (!reduceMotion) yaw += dt * 0.28;
 
       var cx = W * 0.72;
       var cy = H * 0.5;
@@ -270,7 +272,7 @@
       var fov2 = fov;
       for (var s = 0; s < satellites.length; s++) {
         var sat = satellites[s];
-        sat.angle += dt * sat.speed;
+        if (!reduceMotion) sat.angle += dt * sat.speed;
         // trail
         for (var tr = 6; tr >= 0; tr--) {
           var ang = sat.angle - tr * 0.09;
