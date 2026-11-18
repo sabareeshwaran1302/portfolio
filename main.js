@@ -41,6 +41,7 @@
   // ---------- 3D dot sphere ----------
   var canvas = document.getElementById("scene");
   var hero = document.querySelector(".hero");
+  if (!canvas || !hero || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
 
   var W = 0, H = 0, DPR = 1;
