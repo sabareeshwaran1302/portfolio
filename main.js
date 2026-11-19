@@ -1,4 +1,4 @@
-/* Small bits of life: clock, reveal on scroll,
+/* Small bits of life: clock, reveal on scroll, copy button,
    and a hand-built 3D dot sphere that follows the pointer. */
 
 (function () {
@@ -36,6 +36,15 @@
     items.forEach(function (el) { io.observe(el); });
   } else {
     items.forEach(function (el) { el.classList.add("in"); });
+  }
+
+  // Copy email
+  var copyBtn = document.getElementById("copyEmail");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", function () {
+      var mail = copyBtn.getAttribute("data-mail") || "";
+      navigator.clipboard.writeText(mail);
+    });
   }
 
   // ---------- 3D dot sphere ----------
