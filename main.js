@@ -43,7 +43,11 @@
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
       var mail = copyBtn.getAttribute("data-mail") || "";
-      navigator.clipboard.writeText(mail);
+      var done = function () {
+        copyBtn.textContent = "Copied";
+        copyBtn.classList.add("done");
+      };
+      navigator.clipboard.writeText(mail).then(done);
     });
   }
 
