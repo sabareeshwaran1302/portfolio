@@ -249,6 +249,7 @@ h2 {
   letter-spacing: -0.025em;
   line-height: 1;
   margin: 0;
+  font-variation-settings: "opsz" 100;
 }
 .sec-intro { font-size: 17px; color: var(--muted); margin: -14px 0 40px; max-width: 60ch; }
 
