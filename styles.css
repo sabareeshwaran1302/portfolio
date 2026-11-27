@@ -252,6 +252,7 @@ h2 {
   font-variation-settings: "opsz" 100;
 }
 .sec-intro { font-size: 17px; color: var(--muted); margin: -14px 0 40px; max-width: 60ch; }
+.sec-intro a { color: var(--ink); text-decoration-color: var(--accent); text-underline-offset: 3px; }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
