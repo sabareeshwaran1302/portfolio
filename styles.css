@@ -336,7 +336,7 @@ h2 {
 
 /* ---------- Marks ---------- */
 .marks { position: relative; }
-.ledger { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
+.ledger { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); max-width: 820px; }
 .ledger-row {
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.6fr) minmax(0, 0.8fr);
