@@ -49,8 +49,23 @@
         copyBtn.classList.add("done");
         setTimeout(function () { copyBtn.textContent = old; copyBtn.classList.remove("done"); }, 1600);
       };
-      navigator.clipboard.writeText(mail).then(done);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(mail).then(done, function () { fallbackCopy(mail); done(); });
+      } else {
+        fallbackCopy(mail);
+        done();
+      }
     });
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (e) { /* ignore */ }
+    document.body.removeChild(ta);
   }
 
   // ---------- 3D dot sphere ----------
