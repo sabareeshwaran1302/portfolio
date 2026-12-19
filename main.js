@@ -139,7 +139,7 @@
   function resize() {
     var rect = canvas.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return;
-    DPR = window.devicePixelRatio || 1;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = rect.width;
     H = rect.height;
     canvas.width = Math.round(W * DPR);
