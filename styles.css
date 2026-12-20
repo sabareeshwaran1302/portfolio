@@ -402,7 +402,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .hero { padding-bottom: 360px; }
   .scene { height: 340px; }
   .p-head { grid-template-columns: 34px minmax(0, 1fr); }
-  .p-tag { grid-column: 2; }
+  .p-tag { grid-column: 2; white-space: normal; }
   .p-desc, .p-foot { margin-left: 0; }
   .ledger-row { grid-template-columns: 1fr auto; }
   .l-note { grid-column: 1 / -1; text-align: left; }
