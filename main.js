@@ -201,10 +201,10 @@
       if (!reduceMotion) yaw += dt * 0.28;
 
       var narrow = W < 760;
-      var cx = narrow ? W * 0.5 : W * 0.72;
+      var cx = narrow ? W * 0.5 : W * 0.75;
       var cy = narrow ? H * 0.52 : H * 0.5;
       // Sphere radius fits the space
-      var R = narrow ? Math.min(W * 0.30, H * 0.34) : Math.min(W * 0.19, H * 0.36);
+      var R = narrow ? Math.min(W * 0.30, H * 0.34) : Math.min(W * 0.16, H * 0.33);
       if (R < 40) R = 40;
 
       // Slight parallax drift of the whole object
