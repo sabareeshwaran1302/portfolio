@@ -77,16 +77,16 @@ a { color: inherit; }
   padding: clamp(48px, 7vw, 96px) clamp(18px, 4vw, 56px) clamp(64px, 8vw, 110px);
   max-width: 1280px;
   margin: 0 auto;
-  overflow: hidden;
 }
 .scene {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
   z-index: 0;
 }
+main, .ticker, .foot { position: relative; z-index: 1; }
 .hero-left {
   position: relative;
   z-index: 2;
@@ -386,10 +386,9 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 /* ---------- Responsive ---------- */
 @media (max-width: 980px) {
-  .hero { min-height: 0; justify-content: flex-start; padding-bottom: 420px; }
-  .scene { top: auto; bottom: 0; height: 400px; }
+  .hero { min-height: 0; justify-content: flex-start; }
   .hero-left { max-width: 100%; }
-  .hero-hint { bottom: 14px; right: 18px; font-size: 10px; }
+  .hero-hint { bottom: 16px; right: 18px; font-size: 10px; }
   .stamp { top: 20px; right: 18px; width: 82px; height: 82px; font-size: 9px; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
@@ -399,8 +398,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   body { font-size: 16px; }
   .top { gap: 12px; }
   .nav { gap: 14px; font-size: 11.5px; }
-  .hero { padding-bottom: 360px; }
-  .scene { height: 340px; }
   .p-head { grid-template-columns: 34px minmax(0, 1fr); }
   .p-tag { grid-column: 2; white-space: normal; }
   .p-desc, .p-foot { margin-left: 0; }
