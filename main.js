@@ -375,5 +375,5 @@
 
     requestAnimationFrame(render);
   }
-  requestAnimationFrame(render);
+  render(performance.now());
 })();
