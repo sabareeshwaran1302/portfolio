@@ -134,6 +134,9 @@
   buildSphere();
   buildSatellites();
 
+  var started = false;
+  var view = { x: 0.75, y: 0.5, s: 1, a: 1 };
+
   function resize() {
     DPR = Math.min(window.devicePixelRatio || 1, 2);
     W = window.innerWidth;
@@ -141,6 +144,7 @@
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (started) draw(performance.now());
   }
   resize();
   window.addEventListener("resize", resize);
@@ -189,8 +193,6 @@
     return table[bestId] || table.top;
   }
 
-  // Smoothly animated state
-  var view = { x: W * 0.75, y: H * 0.5, s: 1, a: 1 };
   var pointer = { x: -9999, y: -9999, nx: 0, ny: 0, active: false };
   var tiltX = 0, tiltY = 0;
   var yaw = 0.4;
@@ -224,7 +226,7 @@
     }
   }
 
-  function render(nowMs) {
+  function draw(nowMs) {
     var dt = Math.min((nowMs - last) / 1000, 0.05);
     last = nowMs;
 
@@ -373,7 +375,11 @@
       ctx.fill();
     }
 
-    requestAnimationFrame(render);
   }
-  render(performance.now());
+  function frame(nowMs) {
+    draw(nowMs);
+    requestAnimationFrame(frame);
+  }
+  started = true;
+  frame(performance.now());
 })();
