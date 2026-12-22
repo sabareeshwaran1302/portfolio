@@ -1,6 +1,8 @@
 /* Small bits of life: clock, reveal on scroll, copy button,
-   and a hand-built 3D dot sphere that lives behind the whole page.
-   It follows the pointer, moves as you scroll, and shakes on click. */
+   and a hand-built 3D scene that lives behind the whole page.
+   A wireframe sphere with linked nodes, orbiting bodies with rings,
+   drifting dust in depth, and ripples on click. It follows the
+   pointer, spins as you scroll, and reacts when you click. */
 
 (function () {
   "use strict";
@@ -69,7 +71,7 @@
     document.body.removeChild(ta);
   }
 
-  // ---------- 3D dot sphere, fixed behind the whole page ----------
+  // ---------- 3D scene, fixed behind the whole page ----------
   var canvas = document.getElementById("scene");
   if (!canvas || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
@@ -78,6 +80,8 @@
   var pts = [];
   var links = [];
   var satellites = [];
+  var dust = [];
+  var ripples = [];
 
   var INK = "23, 20, 15";
   var ACCENT = "200, 67, 31";
@@ -86,8 +90,8 @@
   function buildSphere() {
     pts = [];
     links = [];
-    var lats = [-60, -30, 0, 30, 60];
-    var count = 24;
+    var lats = [-66, -44, -22, 0, 22, 44, 66];
+    var count = 30;
     for (var li = 0; li < lats.length; li++) {
       var lat = lats[li] * Math.PI / 180;
       for (var j = 0; j < count; j++) {
@@ -98,10 +102,10 @@
           y: Math.sin(lat),
           z: cosLat * Math.sin(lon),
           ring: li,
-          lonIdx: j,
+          ringCount: lats.length,
           amp: 0,
-          phase: 0,
-          seed: Math.random() * Math.PI * 2
+          seed: Math.random() * Math.PI * 2,
+          pulse: Math.random() * Math.PI * 2
         });
       }
     }
@@ -119,20 +123,44 @@
 
   function buildSatellites() {
     satellites = [];
-    for (var i = 0; i < 3; i++) {
+    var cfg = [
+      { radius: 1.50, speed: 0.42, tilt: 0.55, angle: 0.4, size: 4.2, color: ACCENT },
+      { radius: 1.72, speed: 0.31, tilt: -0.85, angle: 2.1, size: 3.6, color: GREEN },
+      { radius: 1.98, speed: 0.24, tilt: 1.15, angle: 4.0, size: 3.2, color: INK },
+      { radius: 2.28, speed: 0.18, tilt: -0.35, angle: 5.2, size: 2.8, color: ACCENT }
+    ];
+    for (var i = 0; i < cfg.length; i++) {
       satellites.push({
-        radius: 1.55 + i * 0.22,
-        speed: 0.35 - i * 0.08,
-        tilt: 0.5 + i * 0.55,
-        angle: i * 2.1,
-        size: 4 - i * 0.6,
-        color: i === 0 ? ACCENT : (i === 1 ? GREEN : INK)
+        radius: cfg[i].radius,
+        speed: cfg[i].speed,
+        tilt: cfg[i].tilt,
+        angle: cfg[i].angle,
+        size: cfg[i].size,
+        color: cfg[i].color,
+        wob: Math.random() * Math.PI * 2
+      });
+    }
+  }
+
+  function buildDust() {
+    dust = [];
+    for (var i = 0; i < 90; i++) {
+      dust.push({
+        x: (Math.random() - 0.5) * 5.2,
+        y: (Math.random() - 0.5) * 4.2,
+        z: (Math.random() - 0.5) * 4.0,
+        vx: (Math.random() - 0.5) * 0.10,
+        vy: (Math.random() - 0.5) * 0.10 - 0.02,
+        size: 0.8 + Math.random() * 1.8,
+        tone: Math.random() < 0.16 ? ACCENT : (Math.random() < 0.3 ? GREEN : INK),
+        tw: Math.random() * Math.PI * 2
       });
     }
   }
 
   buildSphere();
   buildSatellites();
+  buildDust();
 
   var started = false;
   var view = { x: 0.75, y: 0.5, s: 1, a: 1 };
@@ -151,18 +179,18 @@
 
   // Place of the sphere for each section, as fractions of the viewport
   var DESKTOP = {
-    top:     { x: 0.75, y: 0.50, s: 1.00, a: 1.00 },
-    about:   { x: 0.84, y: 0.50, s: 0.86, a: 0.52 },
-    work:    { x: 0.90, y: 0.26, s: 0.78, a: 0.44 },
-    marks:   { x: 0.86, y: 0.50, s: 0.86, a: 0.55 },
-    contact: { x: 0.50, y: 0.50, s: 1.38, a: 0.34 }
+    top:     { x: 0.76, y: 0.50, s: 1.00, a: 1.00 },
+    about:   { x: 0.86, y: 0.50, s: 0.86, a: 0.55 },
+    work:    { x: 0.90, y: 0.28, s: 0.78, a: 0.46 },
+    marks:   { x: 0.87, y: 0.50, s: 0.86, a: 0.58 },
+    contact: { x: 0.50, y: 0.50, s: 1.38, a: 0.36 }
   };
   var MOBILE = {
-    top:     { x: 0.50, y: 0.80, s: 0.86, a: 0.62 },
-    about:   { x: 0.50, y: 0.50, s: 0.88, a: 0.34 },
-    work:    { x: 0.50, y: 0.50, s: 0.88, a: 0.34 },
-    marks:   { x: 0.50, y: 0.50, s: 0.88, a: 0.36 },
-    contact: { x: 0.50, y: 0.50, s: 1.05, a: 0.30 }
+    top:     { x: 0.50, y: 0.80, s: 0.86, a: 0.66 },
+    about:   { x: 0.50, y: 0.50, s: 0.88, a: 0.38 },
+    work:    { x: 0.50, y: 0.50, s: 0.88, a: 0.38 },
+    marks:   { x: 0.50, y: 0.50, s: 0.88, a: 0.40 },
+    contact: { x: 0.50, y: 0.50, s: 1.05, a: 0.34 }
   };
 
   var sectionIds = ["top", "about", "work", "marks", "contact"];
@@ -187,7 +215,6 @@
       var top = r.top + window.scrollY;
       var bottom = top + r.height;
       var d = mid < top ? top - mid : (mid > bottom ? mid - bottom : 0);
-      // slight preference to the section that contains the middle
       if (d < bestDist) { bestDist = d; bestId = sectionEls[i].id; }
     }
     return table[bestId] || table.top;
@@ -197,6 +224,7 @@
   var tiltX = 0, tiltY = 0;
   var yaw = 0.4;
   var last = performance.now();
+  var lastScroll = window.scrollY;
 
   window.addEventListener("pointermove", function (e) {
     pointer.x = e.clientX;
@@ -212,17 +240,24 @@
   });
   window.addEventListener("pointerdown", function (e) {
     if (e.target && e.target.closest && e.target.closest("a, button, input, textarea, select, label")) return;
-    burst();
+    burst(e.clientX, e.clientY);
   });
 
-  // Click burst: waves start from where the pointer is
-  var burstX = 0, burstY = 0, burstT = -10;
-  function burst() {
-    burstX = pointer.active ? pointer.x : W / 2;
-    burstY = pointer.active ? pointer.y : H / 2;
-    burstT = performance.now() / 1000;
+  // Click burst: nodes shake and rings spread from the pointer
+  function burst(px, py) {
+    var bx = typeof px === "number" ? px : (pointer.active ? pointer.x : W / 2);
+    var by = typeof py === "number" ? py : (pointer.active ? pointer.y : H / 2);
+    var now = performance.now() / 1000;
     for (var i = 0; i < pts.length; i++) {
-      pts[i].amp = 0.10 + Math.random() * 0.22;
+      pts[i].amp = 0.10 + Math.random() * 0.24;
+    }
+    ripples.push({ x: bx, y: by, t0: now });
+    for (var d = 0; d < dust.length; d++) {
+      var dx = dust[d].x * 180 + W / 2 - bx;
+      if (Math.abs(dx) < 320) {
+        dust[d].vx += (Math.random() - 0.5) * 0.4;
+        dust[d].vy += (Math.random() - 0.5) * 0.4 - 0.15;
+      }
     }
   }
 
@@ -233,6 +268,14 @@
     if (W > 0 && H > 0) {
       ctx.clearRect(0, 0, W, H);
 
+      // Scroll spin: the sphere turns as the page moves
+      var scrollNow = window.scrollY;
+      var scrollDiff = scrollNow - lastScroll;
+      lastScroll = scrollNow;
+      if (!reduceMotion) {
+        yaw += dt * 0.30 + scrollDiff * 0.0011;
+      }
+
       // Smooth move toward the active section's place
       var key = currentKeyframe();
       var ease = Math.min(1, dt * 2.6);
@@ -242,41 +285,107 @@
       view.a += (key.a - view.a) * ease;
 
       // Tilt toward pointer
-      var tX = pointer.active ? pointer.ny * 0.75 : 0;
-      var tY = pointer.active ? pointer.nx * 1.1 : 0;
+      var tX = pointer.active ? pointer.ny * 0.8 : 0;
+      var tY = pointer.active ? pointer.nx * 1.2 : 0;
       tiltX += (tX - tiltX) * Math.min(1, dt * 4);
       tiltY += (tY - tiltY) * Math.min(1, dt * 4);
-      if (!reduceMotion) yaw += dt * 0.28;
 
       var narrow = W < 760;
-      var cx = W * view.x + (pointer.active ? -pointer.nx * 10 : 0);
-      var cy = H * view.y + (pointer.active ? -pointer.ny * 10 : 0);
+      var cx = W * view.x + (pointer.active ? -pointer.nx * 12 : 0);
+      var cy = H * view.y + (pointer.active ? -pointer.ny * 12 : 0);
       var baseR = narrow ? Math.min(W * 0.30, H * 0.24) : Math.min(W * 0.16, H * 0.33);
       var R = Math.max(40, baseR * view.s);
 
+      var t = nowMs / 1000;
       var yawNow = yaw + tiltY;
-      var pitch = tiltX * 0.7;
+      var pitch = tiltX * 0.7 + Math.sin(t * 0.35) * 0.05;
       var cosY = Math.cos(yawNow), sinY = Math.sin(yawNow);
       var cosP = Math.cos(pitch), sinP = Math.sin(pitch);
 
       var fov = 560;
-      var t = nowMs / 1000;
       var alphaAll = view.a;
-      var projected = new Array(pts.length);
 
+      // ---- Drifting dust in depth, with parallax from pointer ----
+      for (var u = 0; u < dust.length; u++) {
+        var m = dust[u];
+        if (!reduceMotion) {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.x > 2.7) m.x = -2.7;
+          if (m.x < -2.7) m.x = 2.7;
+          if (m.y > 2.2) m.y = -2.2;
+          if (m.y < -2.2) m.y = 2.2;
+          m.vx *= (1 - dt * 0.6);
+          m.vy = m.vy * (1 - dt * 0.6) - dt * 0.004;
+        }
+        var parX = pointer.active ? -pointer.nx * 0.10 : 0;
+        var parY = pointer.active ? -pointer.ny * 0.10 : 0;
+        var dxw = m.x + parX;
+        var dyw = m.y + parY;
+        var dz = m.z;
+        var rx = dxw * cosY * 0.5 - dz * sinY * 0.5;
+        var rz2 = dxw * sinY * 0.5 + dz * cosY * 0.5;
+        var scd = fov / (fov + rz2 * R * 1.4);
+        if (scd <= 0.15) continue;
+        var dxp = cx + rx * R * 1.7 * scd;
+        var dyp = cy + (dyw * cosP - rz2 * sinP * 0.4) * R * 1.7 * scd;
+        var ddepth = (rz2 + 2.0) / 4.0;
+        if (ddepth < 0) ddepth = 0;
+        if (ddepth > 1) ddepth = 1;
+        var twinkle = 0.65 + 0.35 * Math.sin(t * 1.6 + m.tw);
+        var dop = (0.06 + (1 - ddepth) * 0.28) * twinkle * alphaAll;
+        if (dop <= 0.01) continue;
+        var dsize = m.size * scd * (0.6 + (1 - ddepth) * 0.8);
+        ctx.fillStyle = "rgba(" + m.tone + ", " + dop.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(dxp, dyp, Math.max(dsize, 0.5), 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // ---- Orbit rings for the satellites ----
+      for (var or = 0; or < satellites.length; or++) {
+        var os = satellites[or];
+        var segs = 56;
+        ctx.strokeStyle = "rgba(" + os.color + ", " + (0.11 * alphaAll).toFixed(3) + ")";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var sg = 0; sg <= segs; sg++) {
+          var oa = (sg / segs) * Math.PI * 2;
+          var ox = Math.cos(oa) * os.radius;
+          var oz = Math.sin(oa) * os.radius;
+          var oy = Math.sin(oa + os.wob) * 0;
+          // tilt around X axis, then spin with yaw
+          var ty = oy * Math.cos(os.tilt) - oz * Math.sin(os.tilt);
+          var tz = oy * Math.sin(os.tilt) + oz * Math.cos(os.tilt);
+          var rxx = ox * cosY - tz * sinY;
+          var rzz = ox * sinY + tz * cosY;
+          var oyy = ty * cosP - rzz * sinP;
+          var ozz = ty * sinP + rzz * cosP;
+          var osc = fov / (fov + ozz * R);
+          var opx = cx + rxx * R * osc;
+          var opy = cy + oyy * R * osc;
+          if (sg === 0) ctx.moveTo(opx, opy);
+          else ctx.lineTo(opx, opy);
+        }
+        ctx.stroke();
+      }
+
+      // ---- Project sphere nodes ----
+      var projected = new Array(pts.length);
       for (var i = 0; i < pts.length; i++) {
         var p = pts[i];
         var rad = 1;
 
         // Shockwave after a click
         if (p.amp > 0.001) {
-          var age = t - burstT;
+          var age = t - (ripples.length ? ripples[ripples.length - 1].t0 : t);
           var wave = p.amp * Math.exp(-age * 2.6) * Math.cos(age * 11);
           rad += wave;
           if (Math.abs(wave) < 0.002 && age > 1.5) p.amp = 0;
         }
-        // gentle breathing
-        rad += Math.sin(t * 0.9 + p.seed) * 0.015;
+        // gentle breathing + slow pulse
+        rad += Math.sin(t * 0.9 + p.seed) * 0.018;
+        rad += Math.max(0, Math.sin(t * 1.4 + p.pulse)) * 0.012;
 
         var x1 = p.x * cosY - p.z * sinY;
         var z1 = p.x * sinY + p.z * cosY;
@@ -292,13 +401,48 @@
         };
       }
 
-      // Lines first (behind dots)
+      // Push nodes away from the pointer so it feels solid
+      if (pointer.active) {
+        for (var rp = 0; rp < projected.length; rp++) {
+          var q0 = projected[rp];
+          var ddx = q0.x - pointer.x;
+          var ddy = q0.y - pointer.y;
+          var d2 = ddx * ddx + ddy * ddy;
+          var reach = 150;
+          if (d2 < reach * reach && d2 > 0.01) {
+            var dist0 = Math.sqrt(d2);
+            var push = (1 - dist0 / reach);
+            q0.x += (ddx / dist0) * push * push * 22;
+            q0.y += (ddy / dist0) * push * push * 22;
+          }
+        }
+      }
+
+      // ---- Click ripple rings (screen space) ----
+      for (var rr = ripples.length - 1; rr >= 0; rr--) {
+        var rip = ripples[rr];
+        var rage = t - rip.t0;
+        if (rage > 1.3) { ripples.splice(rr, 1); continue; }
+        for (var kR = 0; kR < 2; kR++) {
+          var rAge = rage - kR * 0.14;
+          if (rAge <= 0) continue;
+          var rRad = 12 + rAge * 260 * (1 - kR * 0.25);
+          var rOp = Math.max(0, 1 - rAge / 1.1) * 0.42 * alphaAll;
+          ctx.strokeStyle = "rgba(" + ACCENT + ", " + rOp.toFixed(3) + ")";
+          ctx.lineWidth = 1.6 - kR * 0.6;
+          ctx.beginPath();
+          ctx.arc(rip.x, rip.y, rRad, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // ---- Lines first (behind dots) ----
       ctx.lineWidth = 1;
       for (var l = 0; l < links.length; l++) {
         var a = projected[links[l][0]];
         var b = projected[links[l][1]];
         var depth = (a.z + b.z) * 0.5;
-        var alpha = (0.16 - depth * 0.09) * alphaAll;
+        var alpha = (0.18 - depth * 0.10) * alphaAll;
         if (alpha < 0.02) continue;
         ctx.strokeStyle = "rgba(" + INK + ", " + alpha.toFixed(3) + ")";
         ctx.beginPath();
@@ -307,28 +451,47 @@
         ctx.stroke();
       }
 
-      // Dots
-      for (var d = 0; d < pts.length; d++) {
+      // ---- Lines from the pointer to nearby nodes ----
+      if (pointer.active) {
+        for (var pl = 0; pl < projected.length; pl++) {
+          var qp = projected[pl];
+          var lx = qp.x - pointer.x;
+          var ly = qp.y - pointer.y;
+          var ld = Math.sqrt(lx * lx + ly * ly);
+          if (ld < 170) {
+            var la = (1 - ld / 170) * 0.42 * alphaAll;
+            ctx.strokeStyle = "rgba(" + ACCENT + ", " + la.toFixed(3) + ")";
+            ctx.beginPath();
+            ctx.moveTo(pointer.x, pointer.y);
+            ctx.lineTo(qp.x, qp.y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // ---- Dots ----
+      for (var d = 0; d < projected.length; d++) {
         var q = projected[d];
         var front = (q.z + 1) / 2;
-        var r = (1.3 + front * 2.3) * q.scale;
+        var r = (1.3 + front * 2.4) * q.scale;
 
         // highlight dots near the pointer
         var near = 0;
         if (pointer.active) {
-          var dx = q.x - pointer.x;
-          var dy = q.y - pointer.y;
-          var dist = Math.sqrt(dx * dx + dy * dy);
-          near = Math.max(0, 1 - dist / 120);
-          r += near * 2.4;
+          var ndx = q.x - pointer.x;
+          var ndy = q.y - pointer.y;
+          var nd = Math.sqrt(ndx * ndx + ndy * ndy);
+          near = Math.max(0, 1 - nd / 130);
+          r += near * 2.6;
         }
 
         var ring = pts[d].ring;
+        var ringCount = pts[d].ringCount;
         var color = INK;
-        if (ring === 2) color = ACCENT;
-        else if (ring === 0 || ring === 4) color = GREEN;
+        if (ring === 3) color = ACCENT;
+        else if (ring === 0 || ring === ringCount - 1) color = GREEN;
 
-        var op = (0.25 + front * 0.65 + near * 0.3) * alphaAll;
+        var op = (0.26 + front * 0.66 + near * 0.3) * alphaAll;
         if (op > 1) op = 1;
         ctx.fillStyle = "rgba(" + color + ", " + op.toFixed(3) + ")";
         ctx.beginPath();
@@ -336,7 +499,7 @@
         ctx.fill();
 
         if (near > 0.35 && alphaAll > 0.3) {
-          ctx.strokeStyle = "rgba(" + ACCENT + ", " + (near * 0.45 * alphaAll).toFixed(3) + ")";
+          ctx.strokeStyle = "rgba(" + ACCENT + ", " + (near * 0.5 * alphaAll).toFixed(3) + ")";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(q.x, q.y, r + 5, 0, Math.PI * 2);
@@ -344,22 +507,26 @@
         }
       }
 
-      // Orbiting satellites with faint trails
+      // ---- Orbiting satellites with faint trails ----
       for (var s = 0; s < satellites.length; s++) {
         var sat = satellites[s];
         if (!reduceMotion) sat.angle += dt * sat.speed;
-        for (var tr = 6; tr >= 0; tr--) {
-          var ang = sat.angle - tr * 0.09;
+        for (var tr = 7; tr >= 0; tr--) {
+          var ang = sat.angle - tr * 0.075;
           var sx = Math.cos(ang) * sat.radius;
           var sz = Math.sin(ang) * sat.radius;
-          var sy = Math.sin(ang * 1.6 + s) * sat.tilt * 0.55;
-          var xr = sx * Math.cos(yawNow * 0.6) - sz * Math.sin(yawNow * 0.6);
-          var zr = sx * Math.sin(yawNow * 0.6) + sz * Math.cos(yawNow * 0.6);
-          var sc = fov / (fov + zr * R);
+          var sy0 = 0;
+          var ty2 = sy0 * Math.cos(sat.tilt) - sz * Math.sin(sat.tilt);
+          var tz2 = sy0 * Math.sin(sat.tilt) + sz * Math.cos(sat.tilt);
+          var xr = sx * Math.cos(yawNow * 0.6) - tz2 * Math.sin(yawNow * 0.6);
+          var zr = sx * Math.sin(yawNow * 0.6) + tz2 * Math.cos(yawNow * 0.6);
+          var yr = ty2 * cosP - zr * sinP;
+          var zrr = ty2 * sinP + zr * cosP;
+          var sc = fov / (fov + zrr * R);
           var px = cx + xr * R * sc;
-          var py = cy + (sy * cosP - zr * sinP * 0.4) * R * sc;
-          var size = sat.size * sc * (1 - tr * 0.12);
-          var a2 = (tr === 0 ? 0.85 : 0.16 - tr * 0.022) * (0.55 + (zr + 1) * 0.25) * alphaAll;
+          var py = cy + yr * R * sc;
+          var size = sat.size * sc * (1 - tr * 0.11);
+          var a2 = (tr === 0 ? 0.9 : 0.18 - tr * 0.022) * (0.55 + (zrr + 1) * 0.25) * alphaAll;
           if (a2 <= 0) continue;
           ctx.fillStyle = "rgba(" + sat.color + ", " + a2.toFixed(3) + ")";
           ctx.beginPath();
@@ -374,7 +541,6 @@
       ctx.ellipse(cx, cy + R * 1.28, R * 0.72, R * 0.12, 0, 0, Math.PI * 2);
       ctx.fill();
     }
-
   }
   function frame(nowMs) {
     draw(nowMs);

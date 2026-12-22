@@ -86,7 +86,20 @@ a { color: inherit; }
   pointer-events: none;
   z-index: 0;
 }
-main, .ticker, .foot { position: relative; z-index: 1; }
+/* Paper veil: softens the scene behind text so reading stays easy */
+.scene-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    rgba(241, 235, 223, 0.94) 0%,
+    rgba(241, 235, 223, 0.86) 30%,
+    rgba(241, 235, 223, 0.34) 54%,
+    rgba(241, 235, 223, 0.26) 76%,
+    rgba(241, 235, 223, 0.68) 100%);
+}
+main, .ticker, .foot { position: relative; z-index: 2; }
 .hero-left {
   position: relative;
   z-index: 2;
@@ -374,6 +387,18 @@ h2 {
 .foot a:hover { color: var(--accent-dark); }
 .foot-mid { font-family: var(--serif); font-style: italic; font-size: 14px; }
 
+/* ---------- Text panels over the scene ---------- */
+.hero-left,
+.about-text,
+.facts,
+.project,
+.ledger,
+.contact-grid > div,
+.contact-list {
+  background: rgba(241, 235, 223, 0.80);
+  box-shadow: 0 0 0 16px rgba(241, 235, 223, 0.80);
+}
+
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in { opacity: 1; transform: none; }
@@ -392,6 +417,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .stamp { top: 20px; right: 18px; width: 82px; height: 82px; font-size: 9px; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
+  .scene-veil { background: rgba(241, 235, 223, 0.78); }
 }
 
 @media (max-width: 720px) {
