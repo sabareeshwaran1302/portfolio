@@ -1,6 +1,6 @@
 # Personal portfolio
 
-Source for my personal website at [sabareeshwaran1302.github.io](https://sabareeshwaran1302.github.io/).
+Source for my personal website at [sabareeshwaran1302.github.io/portfolio](https://sabareeshwaran1302.github.io/portfolio/).
 
 Hand-written HTML, CSS and JavaScript. No framework and no build step.
 The site runs on GitHub Pages straight from this repository.
