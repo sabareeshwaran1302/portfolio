@@ -49,7 +49,7 @@ a { color: inherit; }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: 24px;
   padding: 14px clamp(18px, 4vw, 56px);
-  background: rgba(241, 235, 223, 0.9);
+  background: rgba(241, 235, 223, 0.97);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
 }
@@ -86,19 +86,6 @@ a { color: inherit; }
   pointer-events: none;
   z-index: 0;
 }
-/* Paper veil: softens the scene behind text so reading stays easy */
-.scene-veil {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(90deg,
-    rgba(241, 235, 223, 0.94) 0%,
-    rgba(241, 235, 223, 0.86) 30%,
-    rgba(241, 235, 223, 0.34) 54%,
-    rgba(241, 235, 223, 0.26) 76%,
-    rgba(241, 235, 223, 0.68) 100%);
-}
 main, .ticker, .foot { position: relative; z-index: 2; }
 .hero-left {
   position: relative;
@@ -128,6 +115,7 @@ h1 {
   line-height: 0.95;
   letter-spacing: -0.035em;
   margin: 0 0 26px;
+  font-size: clamp(30px, 6.3vw, 90px);
   font-variation-settings: "opsz" 120, "SOFT" 20;
 }
 .h1-small {
@@ -179,6 +167,9 @@ h1 {
   text-transform: uppercase;
   color: var(--muted);
   opacity: 0.85;
+  background: var(--paper);
+  padding: 6px 10px;
+  box-shadow: 0 0 0 8px var(--paper);
 }
 .hint-line {
   display: inline-block;
@@ -388,16 +379,27 @@ h2 {
 .foot-mid { font-family: var(--serif); font-style: italic; font-size: 14px; }
 
 /* ---------- Text panels over the scene ---------- */
+/* Solid paper behind every text block, so no 3D shape can cover a letter. */
 .hero-left,
 .about-text,
 .facts,
 .project,
 .ledger,
+.sec-head,
 .contact-grid > div,
 .contact-list {
-  background: rgba(241, 235, 223, 0.80);
-  box-shadow: 0 0 0 16px rgba(241, 235, 223, 0.80);
+  background: var(--paper);
+  box-shadow: 0 0 0 18px var(--paper);
 }
+.sec-intro {
+  width: fit-content;
+  background: var(--paper);
+  box-shadow: 0 0 0 12px var(--paper);
+}
+.about-grid { max-width: 940px; }
+.project { max-width: 920px; }
+.contact-grid { max-width: 1000px; }
+.hero-left { max-width: 720px; }
 
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -417,7 +419,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .stamp { top: 20px; right: 18px; width: 82px; height: 82px; font-size: 9px; }
   .about-grid, .contact-grid { grid-template-columns: 1fr; }
   .clock { display: none; }
-  .scene-veil { background: rgba(241, 235, 223, 0.78); }
+  .hero-left { max-width: 100%; }
 }
 
 @media (max-width: 720px) {
