@@ -314,6 +314,40 @@ h2 {
 .p-link { font-family: var(--mono); font-size: 13px; font-weight: 500; text-decoration: none; color: var(--accent-dark); border-bottom: 1.5px solid transparent; }
 .p-link:hover, .p-link:focus-visible { border-bottom-color: var(--accent); }
 
+/* ---------- Open source ---------- */
+.oss-list {
+  list-style: none; margin: 0; padding: 0; max-width: 920px;
+  border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+}
+.oss-item {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr);
+  column-gap: 24px; row-gap: 7px;
+  padding: 22px 12px; border-bottom: 1px solid var(--line);
+}
+.oss-item:last-child { border-bottom: 0; }
+.oss-item:hover { background: var(--paper-2); }
+.oss-state {
+  grid-row: span 3; align-self: start; justify-self: start;
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  padding: 4px 9px; border: 1px solid currentColor; border-radius: 3px; white-space: nowrap;
+}
+.oss-state.merged { color: var(--green); }
+.oss-state.open { color: var(--accent-dark); }
+.oss-top { display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+.oss-title {
+  font-family: var(--serif); font-weight: 600; font-size: clamp(19px, 2vw, 23px);
+  letter-spacing: -0.01em; line-height: 1.25; text-decoration: none;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px; background-repeat: no-repeat; background-position: 0 96%;
+  transition: background-size 0.3s ease;
+}
+.oss-title:hover, .oss-title:focus-visible { background-size: 100% 2px; }
+.oss-repo { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.02em; }
+.oss-desc { margin: 0; max-width: 70ch; color: #2a241b; }
+.oss-desc code { font-family: var(--mono); font-size: 0.86em; background: var(--paper-2); padding: 2px 6px; border-radius: 4px; }
+.oss-meta { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
 /* ---------- Marks ---------- */
 .marks { position: relative; }
 .ledger { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); max-width: 820px; }
@@ -384,6 +418,7 @@ h2 {
 .about-text,
 .facts,
 .project,
+.oss-list,
 .ledger,
 .sec-head,
 .contact-grid > div,
@@ -398,6 +433,7 @@ h2 {
 }
 .about-grid { max-width: 940px; }
 .project { max-width: 920px; }
+.oss-list { max-width: 920px; }
 .contact-grid { max-width: 1000px; }
 .hero-left { max-width: 720px; }
 
