@@ -26,6 +26,7 @@
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#work">Work</a>
+      <a href="#open-source">Open source</a>
       <a href="#marks">Academics</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -189,10 +190,71 @@
       </article>
     </section>
 
+    <!-- OPEN SOURCE -->
+    <section class="section oss" id="open-source">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2>Open source</h2>
+      </div>
+      <p class="sec-intro">Fixes I sent to projects I use. Three are merged into the main code, and two are open for review.</p>
+
+      <ul class="oss-list">
+        <li class="oss-item">
+          <span class="oss-state merged">Merged</span>
+          <div class="oss-top">
+            <a class="oss-title" href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">fix(cli): answer 400 for request paths URL cannot parse</a>
+            <span class="oss-repo">mchittineni/tf-arch-diagram-generator &middot; #68</span>
+          </div>
+          <p class="oss-desc">A request for <code>//</code> now gets a 400 response with the usual security headers, and the server keeps running. The fix is part of release 1.4.5.</p>
+          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 2 commits, 26 lines added</span>
+        </li>
+
+        <li class="oss-item">
+          <span class="oss-state merged">Merged</span>
+          <div class="oss-top">
+            <a class="oss-title" href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">fix: describe tied pillar scores as balanced</a>
+            <span class="oss-repo">mchittineni/fde-from-scratch &middot; #41</span>
+          </div>
+          <p class="oss-desc">When two pillar scores are equal, the result now says they are balanced instead of showing an invented strength or gap.</p>
+          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 2 commits, 63 lines added</span>
+        </li>
+
+        <li class="oss-item">
+          <span class="oss-state merged">Merged</span>
+          <div class="oss-top">
+            <a class="oss-title" href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">fix: keep scroll-reveal sections visible when printing</a>
+            <span class="oss-repo">mchittineni/fde-from-scratch &middot; #42</span>
+          </div>
+          <p class="oss-desc">Sections that fade in on scroll now stay visible on paper and in the print preview.</p>
+          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 3 commits, 23 lines added</span>
+        </li>
+
+        <li class="oss-item">
+          <span class="oss-state open">Open</span>
+          <div class="oss-top">
+            <a class="oss-title" href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">Open PSB files, and refuse the ones a browser canvas can't hold</a>
+            <span class="oss-repo">s1mpLyy/halftone &middot; #47</span>
+          </div>
+          <p class="oss-desc">Lets the Photoshop editor read large PSB documents, and shows a clear message when a file is too big for the browser to load.</p>
+          <span class="oss-meta">Opened 25 Dec 2026 &middot; no conflicts &middot; waiting for review</span>
+        </li>
+
+        <li class="oss-item">
+          <span class="oss-state open">Open</span>
+          <div class="oss-top">
+            <a class="oss-title" href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">Keep Color Balance and Black &amp; White adjustment layers in PSD files</a>
+            <span class="oss-repo">s1mpLyy/halftone &middot; #48</span>
+          </div>
+          <p class="oss-desc">Saves and reloads Color Balance and Black &amp; White adjustment layers in PSD files without losing them.</p>
+          <span class="oss-meta">Opened 25 Dec 2026 &middot; no conflicts &middot; waiting for review</span>
+        </li>
+      </ul>
+    </section>
+
     <!-- MARKS -->
     <section class="section marks" id="marks">
       <div class="sec-head">
-        <span class="sec-num">03</span>
+        <span class="sec-num">04</span>
         <h2>Academic record</h2>
       </div>
       <div class="ledger reveal">
@@ -217,7 +279,7 @@
     <!-- CONTACT -->
     <section class="section contact" id="contact">
       <div class="sec-head">
-        <span class="sec-num">04</span>
+        <span class="sec-num">05</span>
         <h2>Say hello</h2>
       </div>
       <div class="contact-grid">
