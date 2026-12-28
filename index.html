@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="cyan">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Sabareeshwaran V — Systems &amp; Backend Engineer</title>
   <meta name="description" content="Portfolio of Sabareeshwaran V, CSE student at Madras Institute of Technology, Chennai (8.9 CGPA). Builder of QueryLens, HookFlow, Later, and RapidAid." />
-  <meta name="theme-color" content="#04060d" />
+  <meta name="theme-color" content="#0b0d12" />
   <meta property="og:title" content="Sabareeshwaran V — Systems & Backend Engineer" />
   <meta property="og:description" content="PostgreSQL observability, webhook reliability, automation, and open-source systems engineering." />
   <meta property="og:type" content="website" />
@@ -13,8 +13,8 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <!-- Scroll progress hairline -->
@@ -25,94 +25,100 @@
     <div class="wrap topbar-inner">
       <a class="logo" href="#top" aria-label="Home">
         <span class="logo-mark">SV</span>
-        <span class="logo-text">sabareeshwaran<span>.dev</span></span>
+        <span class="logo-text">sabareeshwaran<span class="logo-dot">.</span>dev</span>
       </a>
 
       <nav class="nav" aria-label="Primary navigation">
-        <a href="#projects">Projects</a>
-        <a href="#lab">Systems Lab</a>
+        <a href="#about">About</a>
+        <a href="#projects">Work</a>
+        <a href="#lab">Lab</a>
         <a href="#opensource">Open Source</a>
         <a href="#academics">Academics</a>
         <a href="#contact">Contact</a>
       </nav>
 
       <div class="topbar-tools">
-        <div class="theme-dots" role="group" aria-label="Color theme">
-          <button class="theme-dot active" data-set-theme="cyan" title="Cyber Cyan" aria-label="Cyan theme"></button>
-          <button class="theme-dot" data-set-theme="emerald" title="Emerald Matrix" aria-label="Emerald theme"></button>
-          <button class="theme-dot" data-set-theme="violet" title="Solar Violet" aria-label="Violet theme"></button>
-        </div>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+          <span class="icon-sun" aria-hidden="true">&#9728;</span>
+          <span class="icon-moon" aria-hidden="true">&#9790;</span>
+        </button>
         <button class="cmd-trigger" id="cmdOpen" type="button" title="Command palette (Ctrl+K)">
           <span class="mono">&gt;_</span>
           <kbd>Ctrl K</kbd>
         </button>
-        <div class="ist-pill" aria-label="Chennai local time">
-          <span class="pulse-dot"></span>
-          <span class="mono" id="clock">--:--:-- IST</span>
-        </div>
       </div>
     </div>
   </header>
 
   <main id="top">
-    <!-- CENTERED HERO + PANORAMIC 3D ISOMETRIC TOPOLOGY STAGE -->
-    <section class="hero">
-      <div class="wrap hero-center">
-        <div class="eyebrow">
+    <!-- HERO : full-viewport 3D scene -->
+    <section class="hero" id="hero">
+      <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap hero-content">
+        <div class="hero-eyebrow">
           <span class="pulse-dot"></span>
-          <span>B.E. CSE &middot; MIT Chrompet, Chennai (2025&ndash;2029) &middot; 8.9 CGPA</span>
+          <span>B.E. CSE &middot; MIT Chrompet, Chennai &middot; 2025&ndash;2029 &middot; 8.9 CGPA</span>
         </div>
 
         <h1 class="hero-title">
-          Building resilient systems that
-          <span class="grad-text">observe, deliver, and scale.</span>
+          Sabareeshwaran&nbsp;V
+          <span class="hero-role">Systems &amp; Backend Engineer</span>
         </h1>
 
         <p class="hero-desc">
-          I&rsquo;m <strong>Sabareeshwaran V</strong> &mdash; a second-year Computer Science engineer drawn to the unglamorous core of software: PostgreSQL internals, webhook retry queues, AST query guards, and clean open-source fixes.
+          I build the unglamorous core of software &mdash; PostgreSQL internals, webhook retry queues,
+          AST query guards, and clean open-source fixes. Drawn to reliability over novelty.
         </p>
 
         <div class="hero-cta">
-          <a class="btn btn-glow" href="#projects">Explore Projects</a>
-          <a class="btn btn-outline" href="#lab">Launch Systems Lab</a>
+          <a class="btn btn-glow" href="#projects">View Work</a>
+          <a class="btn btn-outline" href="#lab">Launch Lab</a>
           <button class="btn btn-subtle" id="heroCopyEmail" type="button" data-mail="sabareeshwaran2568@gmail.com">Copy Email</button>
         </div>
 
         <div class="hero-stats">
-          <div class="stat-chip"><strong class="mono">4</strong><span>Flagship Projects</span></div>
-          <div class="stat-chip"><strong class="mono">5</strong><span>Merged OSS PRs</span></div>
-          <div class="stat-chip"><strong class="mono">8.9</strong><span>CGPA / 10</span></div>
-          <div class="stat-chip"><strong class="mono">NSS</strong><span>Student Volunteer</span></div>
+          <div class="stat"><strong class="mono">4</strong><span>Flagship projects</span></div>
+          <div class="stat"><strong class="mono">5</strong><span>Merged OSS PRs</span></div>
+          <div class="stat"><strong class="mono">8.9</strong><span>CGPA / 10</span></div>
+          <div class="stat"><strong class="mono">NSS</strong><span>Student volunteer</span></div>
         </div>
       </div>
 
-      <!-- Full-width Panoramic 3D Isometric Network Stage -->
+      <div class="hero-hint mono" aria-hidden="true">move pointer to tilt &middot; click to burst</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
       <div class="wrap">
-        <div class="iso-stage" id="isoStage">
-          <canvas id="isoCanvas" aria-label="Interactive 3D isometric distributed system cluster"></canvas>
-          <div class="iso-overlay-top">
-            <span class="mono tag-live"><span class="pulse-dot"></span> LIVE 3D CLUSTER TOPOLOGY</span>
-            <span class="mono iso-hint">Move pointer to tilt camera &middot; Click anywhere to emit packet burst</span>
-          </div>
-          <div class="iso-overlay-bottom">
-            <div class="iso-legend">
-              <span><i class="swatch s-db"></i> QueryLens DB</span>
-              <span><i class="swatch s-hook"></i> HookFlow Queue</span>
-              <span><i class="swatch s-watch"></i> Later Poller</span>
-              <span><i class="swatch s-route"></i> RapidAid Router</span>
-            </div>
-            <button class="iso-burst-btn mono" id="burstBtn" type="button">Emit Burst</button>
-          </div>
+        <div class="section-head">
+          <span class="kicker">01 &mdash; About</span>
+          <h2>A second-year engineer obsessed with the boring parts that keep systems alive.</h2>
+        </div>
+        <div class="about-grid">
+          <p class="about-lead">
+            I am <strong>Sabareeshwaran V</strong>, a Computer Science student at Madras Institute of Technology,
+            Chennai. I work on backend systems, PostgreSQL observability, distributed queues, and developer tooling.
+            I contribute fixes upstream and write code that is easy to read and hard to break.
+          </p>
+          <ul class="about-facts">
+            <li><span class="mono fact-label">Location</span><span>Chennai, India (IST)</span></li>
+            <li><span class="mono fact-label">Focus</span><span>Backend &middot; databases &middot; reliability</span></li>
+            <li><span class="mono fact-label">Stack</span><span>Python &middot; TypeScript &middot; PostgreSQL &middot; Redis</span></li>
+            <li><span class="mono fact-label">Community</span><span>NSS student volunteer, MIT Chrompet</span></li>
+            <li><span class="mono fact-label">Open to</span><span>Internships &middot; backend teams &middot; OSS sprints</span></li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS WITH FILTER & 3D HOLOGRAPHIC CARDS -->
+    <!-- WORK / PROJECTS -->
     <section class="section" id="projects">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-head section-head-row">
           <div>
-            <span class="kicker-mono">Selected Engineering</span>
+            <span class="kicker">02 &mdash; Work</span>
             <h2>Featured Projects</h2>
           </div>
           <div class="filter-tabs" role="tablist" aria-label="Filter projects">
@@ -123,96 +129,80 @@
           </div>
         </div>
 
-        <div class="projects-grid" id="projectsGrid">
-          <!-- QueryLens -->
-          <article class="p-card holo-card" data-cat="systems" data-project="querylens">
-            <div class="holo-shine"></div>
-            <div class="p-card-head">
-              <span class="p-num mono">01</span>
-              <span class="p-status mono">Observability</span>
+        <div class="project-list" id="projectsGrid">
+          <article class="project-row" data-cat="systems" data-project="querylens">
+            <span class="project-num mono">01</span>
+            <div class="project-main">
+              <div class="project-head">
+                <h3>QueryLens</h3>
+                <span class="project-tag mono">Observability</span>
+              </div>
+              <p>Full-stack PostgreSQL performance monitoring and query analyzer. Reads <code>pg_stat_statements</code>, tracks historical snapshots, enforces AST read-only <code>EXPLAIN</code> safety, and guards encrypted connections against SSRF.</p>
+              <div class="project-tags"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span></div>
             </div>
-            <h3>QueryLens</h3>
-            <p class="p-summary">
-              Full-stack PostgreSQL performance monitoring &amp; query analyzer. Reads <code>pg_stat_statements</code>, tracks historical snapshots, enforces AST read-only <code>EXPLAIN</code> safety, and guards encrypted connections against SSRF.
-            </p>
-            <div class="p-tags">
-              <span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span>
-            </div>
-            <div class="p-actions">
-              <button class="btn-card-inspect" data-open-project="querylens" type="button">Architecture &#8594;</button>
-              <a class="p-gh-link mono" href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <div class="project-actions">
+              <button class="btn-link" data-open-project="querylens" type="button">Architecture &rarr;</button>
+              <a class="btn-link" href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">GitHub &nearr;</a>
             </div>
           </article>
 
-          <!-- HookFlow -->
-          <article class="p-card holo-card" data-cat="systems" data-project="hookflow">
-            <div class="holo-shine"></div>
-            <div class="p-card-head">
-              <span class="p-num mono">02</span>
-              <span class="p-status mono">Reliability</span>
+          <article class="project-row" data-cat="systems" data-project="hookflow">
+            <span class="project-num mono">02</span>
+            <div class="project-main">
+              <div class="project-head">
+                <h3>HookFlow</h3>
+                <span class="project-tag mono">Reliability</span>
+              </div>
+              <p>App-to-app webhook delivery engine built so no event gets lost. Signs every outbound request, retries failed endpoints with backoff, prevents duplicate processing, and logs every delivery attempt for inspection.</p>
+              <div class="project-tags"><span>TypeScript</span><span>Node.js</span><span>HMAC Signing</span><span>Retries</span></div>
             </div>
-            <h3>HookFlow</h3>
-            <p class="p-summary">
-              App-to-app webhook delivery engine built so no event gets lost. Signs every outbound request, retries failed endpoints with backoff, prevents duplicate processing, and logs every delivery attempt for inspection.
-            </p>
-            <div class="p-tags">
-              <span>TypeScript</span><span>Node.js</span><span>HMAC Signing</span><span>Retries</span>
-            </div>
-            <div class="p-actions">
-              <button class="btn-card-inspect" data-open-project="hookflow" type="button">Architecture &#8594;</button>
-              <a class="p-gh-link mono" href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <div class="project-actions">
+              <button class="btn-link" data-open-project="hookflow" type="button">Architecture &rarr;</button>
+              <a class="btn-link" href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">GitHub &nearr;</a>
             </div>
           </article>
 
-          <!-- Later -->
-          <article class="p-card holo-card" data-cat="automation" data-project="later">
-            <div class="holo-shine"></div>
-            <div class="p-card-head">
-              <span class="p-num mono">03</span>
-              <span class="p-status mono">Monitoring</span>
+          <article class="project-row" data-cat="automation" data-project="later">
+            <span class="project-num mono">03</span>
+            <div class="project-main">
+              <div class="project-head">
+                <h3>Later</h3>
+                <span class="project-tag mono">Monitoring</span>
+              </div>
+              <p>Automated deadline and page monitor for students. Watches scholarship portals, internship boards, and college notice pages for updates and delivers timely reminders before closing windows.</p>
+              <div class="project-tags"><span>TypeScript</span><span>Change Detection</span><span>Reminders</span></div>
             </div>
-            <h3>Later</h3>
-            <p class="p-summary">
-              Automated deadline &amp; page monitor for students. Watches scholarship portals, internship boards, and college notice pages for updates and delivers timely reminders before closing windows.
-            </p>
-            <div class="p-tags">
-              <span>TypeScript</span><span>Change Detection</span><span>Reminders</span>
-            </div>
-            <div class="p-actions">
-              <button class="btn-card-inspect" data-open-project="later" type="button">Architecture &#8594;</button>
-              <a class="p-gh-link mono" href="https://github.com/sabareeshwaran1302/Later" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <div class="project-actions">
+              <button class="btn-link" data-open-project="later" type="button">Architecture &rarr;</button>
+              <a class="btn-link" href="https://github.com/sabareeshwaran1302/Later" target="_blank" rel="noopener">GitHub &nearr;</a>
             </div>
           </article>
 
-          <!-- RapidAid -->
-          <article class="p-card holo-card" data-cat="algorithms" data-project="rapidaid">
-            <div class="holo-shine"></div>
-            <div class="p-card-head">
-              <span class="p-num mono">04</span>
-              <span class="p-status mono">Dispatch DSA</span>
+          <article class="project-row" data-cat="algorithms" data-project="rapidaid">
+            <span class="project-num mono">04</span>
+            <div class="project-main">
+              <div class="project-head">
+                <h3>RapidAid</h3>
+                <span class="project-tag mono">Dispatch DSA</span>
+              </div>
+              <p>Emergency response triage and routing platform powered by data structures and graph algorithms. Ranks severity, dispatches the nearest free ambulance, computes optimal routes, and matches hospital capacity.</p>
+              <div class="project-tags"><span>JavaScript</span><span>Priority Queues</span><span>Shortest Path</span><span>HTML/CSS</span></div>
             </div>
-            <h3>RapidAid</h3>
-            <p class="p-summary">
-              Emergency response triage and routing platform powered by data structures and graph algorithms. Ranks severity, dispatches the nearest free ambulance, computes optimal routes, and matches hospital capacity.
-            </p>
-            <div class="p-tags">
-              <span>JavaScript</span><span>Priority Queues</span><span>Shortest Path</span><span>HTML/CSS</span>
-            </div>
-            <div class="p-actions">
-              <button class="btn-card-inspect" data-open-project="rapidaid" type="button">Architecture &#8594;</button>
-              <a class="p-gh-link mono" href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <div class="project-actions">
+              <button class="btn-link" data-open-project="rapidaid" type="button">Architecture &rarr;</button>
+              <a class="btn-link" href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">GitHub &nearr;</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE SYSTEMS LAB (CREATIVE LIVE FEATURE) -->
+    <!-- SYSTEMS LAB -->
     <section class="section" id="lab">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-head section-head-row">
           <div>
-            <span class="kicker-mono">Interactive Playground</span>
+            <span class="kicker">03 &mdash; Lab</span>
             <h2>Systems Reliability Lab</h2>
           </div>
           <p class="sec-note">Trigger real workflows modeled after QueryLens, HookFlow, Later, and RapidAid.</p>
@@ -258,74 +248,78 @@
     <!-- OPEN SOURCE -->
     <section class="section" id="opensource">
       <div class="wrap">
-        <div class="section-bar">
+        <div class="section-head section-head-row">
           <div>
-            <span class="kicker-mono">Upstream Contributions</span>
-            <h2>Open-Source Pull Requests</h2>
+            <span class="kicker">04 &mdash; Open Source</span>
+            <h2>Upstream Pull Requests</h2>
           </div>
           <span class="oss-counter mono">5 / 5 Merged</span>
         </div>
 
-        <div class="oss-grid">
-          <a class="oss-card holo-card" href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">
-            <div class="oss-card-top">
-              <span class="badge-merged mono">MERGED &middot; v1.4.5</span>
-              <span class="mono oss-repo">mchittineni/tf-arch-diagram-generator #68</span>
-            </div>
-            <h3>fix(cli): answer 400 for request paths URL cannot parse</h3>
-            <p>Malformed <code>//</code> request paths now return HTTP 400 with security headers intact instead of crashing the server.</p>
-          </a>
-
-          <a class="oss-card holo-card" href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">
-            <div class="oss-card-top">
-              <span class="badge-merged mono">MERGED</span>
-              <span class="mono oss-repo">mchittineni/fde-from-scratch #41</span>
-            </div>
-            <h3>fix: describe tied pillar scores as balanced</h3>
-            <p>Equal diagnostic pillar scores now accurately report as balanced rather than inventing an artificial strength or gap.</p>
-          </a>
-
-          <a class="oss-card holo-card" href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">
-            <div class="oss-card-top">
-              <span class="badge-merged mono">MERGED</span>
-              <span class="mono oss-repo">mchittineni/fde-from-scratch #42</span>
-            </div>
-            <h3>fix: keep scroll-reveal sections visible when printing</h3>
-            <p>Scroll-animated sections now remain crisp and visible in print mode and PDF exports.</p>
-          </a>
-
-          <a class="oss-card holo-card" href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">
-            <div class="oss-card-top">
-              <span class="badge-merged mono">MERGED &middot; Closes #18</span>
-              <span class="mono oss-repo">s1mpLyy/halftone #47</span>
-            </div>
-            <h3>Open PSB files, and refuse the ones a browser canvas can&rsquo;t hold</h3>
-            <p>Added large Photoshop PSB support with graceful canvas dimension checks and clear user feedback.</p>
-          </a>
-
-          <a class="oss-card holo-card" href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">
-            <div class="oss-card-top">
-              <span class="badge-merged mono">MERGED &middot; Closes #17</span>
-              <span class="mono oss-repo">s1mpLyy/halftone #48</span>
-            </div>
-            <h3>Keep Color Balance and Black &amp; White adjustment layers in PSD files</h3>
-            <p>Preserved Color Balance and Black &amp; White adjustment layer data across PSD save and reload cycles.</p>
-          </a>
-        </div>
+        <ol class="oss-list">
+          <li class="oss-item">
+            <a href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">
+              <span class="oss-badge mono">MERGED &middot; v1.4.5</span>
+              <div class="oss-body">
+                <h3>fix(cli): answer 400 for request paths URL cannot parse</h3>
+                <p>Malformed <code>//</code> request paths now return HTTP 400 with security headers intact instead of crashing the server.</p>
+              </div>
+              <span class="oss-repo mono">mchittineni/tf-arch-diagram-generator #68 &nearr;</span>
+            </a>
+          </li>
+          <li class="oss-item">
+            <a href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">
+              <span class="oss-badge mono">MERGED</span>
+              <div class="oss-body">
+                <h3>fix: describe tied pillar scores as balanced</h3>
+                <p>Equal diagnostic pillar scores now accurately report as balanced rather than inventing an artificial strength or gap.</p>
+              </div>
+              <span class="oss-repo mono">mchittineni/fde-from-scratch #41 &nearr;</span>
+            </a>
+          </li>
+          <li class="oss-item">
+            <a href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">
+              <span class="oss-badge mono">MERGED</span>
+              <div class="oss-body">
+                <h3>fix: keep scroll-reveal sections visible when printing</h3>
+                <p>Scroll-animated sections now remain crisp and visible in print mode and PDF exports.</p>
+              </div>
+              <span class="oss-repo mono">mchittineni/fde-from-scratch #42 &nearr;</span>
+            </a>
+          </li>
+          <li class="oss-item">
+            <a href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">
+              <span class="oss-badge mono">MERGED &middot; Closes #18</span>
+              <div class="oss-body">
+                <h3>Open PSB files, and refuse the ones a browser canvas can&rsquo;t hold</h3>
+                <p>Added large Photoshop PSB support with graceful canvas dimension checks and clear user feedback.</p>
+              </div>
+              <span class="oss-repo mono">s1mpLyy/halftone #47 &nearr;</span>
+            </a>
+          </li>
+          <li class="oss-item">
+            <a href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">
+              <span class="oss-badge mono">MERGED &middot; Closes #17</span>
+              <div class="oss-body">
+                <h3>Keep Color Balance and Black &amp; White adjustment layers in PSD files</h3>
+                <p>Preserved Color Balance and Black &amp; White adjustment layer data across PSD save and reload cycles.</p>
+              </div>
+              <span class="oss-repo mono">s1mpLyy/halftone #48 &nearr;</span>
+            </a>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <!-- ACADEMICS & PRACTICE BENTO -->
+    <!-- ACADEMICS -->
     <section class="section" id="academics">
       <div class="wrap">
-        <div class="section-bar">
-          <div>
-            <span class="kicker-mono">Education &amp; Fundamentals</span>
-            <h2>Academics, Practice &amp; Community</h2>
-          </div>
+        <div class="section-head">
+          <span class="kicker">05 &mdash; Academics</span>
+          <h2>Education, Practice &amp; Community</h2>
         </div>
 
-        <div class="bento-3">
+        <div class="bento">
           <div class="bento-card">
             <span class="kicker-mono">MIT Chrompet &middot; Anna University</span>
             <h3>Academic Record</h3>
@@ -340,7 +334,7 @@
             <span class="kicker-mono">Daily Engineering</span>
             <h3>Core Stack &amp; Focus</h3>
             <p class="muted">Focused on backend systems, PostgreSQL observability, distributed queues, and clean TypeScript/Python tooling. Active NSS student volunteer at MIT Chrompet.</p>
-            <div class="p-tags">
+            <div class="project-tags">
               <span>Python</span><span>TypeScript</span><span>C++</span><span>Java</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span>
             </div>
           </div>
@@ -350,13 +344,13 @@
             <h3>Practice Repositories</h3>
             <div class="practice-links">
               <a href="https://github.com/sabareeshwaran1302/DSA" target="_blank" rel="noopener">
-                <span>DSA</span><span class="mono">Patterns &amp; notes &#8599;</span>
+                <span>DSA</span><span class="mono">Patterns &amp; notes &nearr;</span>
               </a>
               <a href="https://github.com/sabareeshwaran1302/Leetcode" target="_blank" rel="noopener">
-                <span>Leetcode</span><span class="mono">C++ solutions &#8599;</span>
+                <span>Leetcode</span><span class="mono">C++ solutions &nearr;</span>
               </a>
               <a href="https://github.com/sabareeshwaran1302/Java" target="_blank" rel="noopener">
-                <span>Java</span><span class="mono">Practice drills &#8599;</span>
+                <span>Java</span><span class="mono">Practice drills &nearr;</span>
               </a>
             </div>
           </div>
@@ -369,7 +363,7 @@
       <div class="wrap">
         <div class="contact-panel">
           <div class="contact-left">
-            <span class="kicker-mono">Contact</span>
+            <span class="kicker">06 &mdash; Contact</span>
             <h2>Open to internships, backend teams &amp; OSS sprints.</h2>
             <p class="muted">Fastest reply is via email &mdash; usually same day from Chennai, India.</p>
           </div>
@@ -387,11 +381,11 @@
             </div>
             <div class="c-item">
               <span class="mono c-label">GitHub</span>
-              <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">github.com/sabareeshwaran1302 &#8599;</a>
+              <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">github.com/sabareeshwaran1302 &nearr;</a>
             </div>
             <div class="c-item">
               <span class="mono c-label">LinkedIn</span>
-              <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">Sabareeshwaran V &#8599;</a>
+              <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">Sabareeshwaran V &nearr;</a>
             </div>
           </div>
         </div>
@@ -402,7 +396,7 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <span>&copy; <span id="year">2026</span> Sabareeshwaran V &middot; MIT Chrompet</span>
-      <a class="mono" href="#top">Back to top &#8593;</a>
+      <a class="mono" href="#top">Back to top &uarr;</a>
     </div>
   </footer>
 
@@ -426,7 +420,7 @@
         <ul class="drawer-list" id="drawerPoints"></ul>
       </div>
       <div class="drawer-foot">
-        <a class="btn btn-glow" id="drawerRepo" href="#" target="_blank" rel="noopener">Open Repository &#8599;</a>
+        <a class="btn btn-glow" id="drawerRepo" href="#" target="_blank" rel="noopener">Open Repository &nearr;</a>
       </div>
     </aside>
   </div>
@@ -436,7 +430,7 @@
     <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmd-input-wrap">
         <span class="mono">&gt;</span>
-        <input type="text" id="cmdInput" placeholder="Jump to project, run lab, switch theme, copy email..." autocomplete="off" />
+        <input type="text" id="cmdInput" placeholder="Jump to section, run lab, switch theme, copy email..." autocomplete="off" />
         <kbd class="mono">ESC</kbd>
       </div>
       <div class="cmd-list" id="cmdList"></div>
@@ -446,6 +440,6 @@
   <!-- TOAST -->
   <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="main.js?v=30"></script>
+  <script src="main.js?v=31"></script>
 </body>
 </html>
