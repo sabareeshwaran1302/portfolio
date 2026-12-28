@@ -374,6 +374,8 @@ html[data-theme="light"] .btn-glow { color: #fff; }
 .drawer-list li { margin-bottom: 8px; }
 .drawer-foot { margin-top: 16px; }
 
+.cmd-backdrop[hidden], .drawer-backdrop[hidden] { display: none; }
+
 /* ---------- Command Palette ---------- */
 .cmd-backdrop {
   position: fixed; inset: 0; z-index: 200;
