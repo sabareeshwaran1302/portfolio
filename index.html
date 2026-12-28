@@ -3,325 +3,212 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sabareeshwaran V — CSE, MIT Chennai</title>
-  <meta name="description" content="Sabareeshwaran V is a second-year Computer Science student at Madras Institute of Technology, Chennai. He builds backend systems and developer tools like QueryLens and HookFlow." />
-  <meta name="theme-color" content="#0b0e13" />
-  <meta property="og:title" content="Sabareeshwaran V — CSE, MIT Chennai" />
-  <meta property="og:description" content="Backend systems, databases and developer tools. Second-year CSE at Madras Institute of Technology." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sabareeshwaran1302.github.io/portfolio/" />
+  <title>Sabareeshwaran V — Software &amp; Backend Engineer</title>
+  <meta name="description" content="Portfolio of Sabareeshwaran V, CSE student at Madras Institute of Technology, Chennai. Backend systems, databases, queues, and developer tools." />
+  <meta name="theme-color" content="#090b10" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <canvas id="scene" class="scene" aria-hidden="true"></canvas>
-
-  <header class="top">
-    <a class="mark" href="#top" aria-label="Back to top">S<span>.</span>V</a>
-    <nav class="nav" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#open-source">Open source</a>
-      <a href="#marks">Academics</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="clock" aria-hidden="true"><span id="clock">--:--:--</span> IST</div>
+  <header class="header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">S<span>.</span>V</a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#open-source">Open Source</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="clock" id="clock" aria-label="Chennai time">--:--:-- IST</div>
+    </div>
   </header>
 
-  <main id="main">
+  <main id="top">
     <!-- HERO -->
-    <section class="hero" id="top">
-      <div class="hero-left">
-        <p class="kicker"><span class="dot-live"></span> Chennai, India &middot; B.E. CSE, MIT Chrompet &middot; 2025&ndash;2029</p>
-        <h1>
-          <span class="h1-small">Hi, I am</span>
-          Sabareeshwaran&nbsp;V
-        </h1>
-        <p class="lede">
-          I like the unglamorous side of software: the database, the queue, the retry,
-          and the one log line that tells you what actually broke.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-ink" href="#work">See the work</a>
-          <a class="btn btn-line" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sabareeshwaran2568@gmail.com" target="_blank" rel="noopener">Email me</a>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill"><span class="dot"></span> Chennai, India &middot; MIT Chrompet (2025&ndash;2029)</div>
+          <h1>Sabareeshwaran&nbsp;V</h1>
+          <p class="subtitle">
+            I build reliable backend systems &mdash; databases, queues, retries, and developer tools that explain what actually broke.
+          </p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#projects">View Projects</a>
+            <a class="btn btn-ghost" href="mailto:sabareeshwaran2568@gmail.com">Email Me</a>
+          </div>
+          <div class="social-row">
+            <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">GitHub &#8599;</a>
+            <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          </div>
         </div>
-        <div class="hero-links">
-          <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">GitHub &#8599;</a>
-          <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+
+        <div class="stage-wrap">
+          <div class="stage" id="stage">
+            <canvas id="canvas3d" aria-label="Interactive 3D wireframe sculpture"></canvas>
+            <div class="stage-hud">
+              <span id="stageHint">Drag to orbit</span>
+              <span class="mono" id="stageStats">3D &middot; LIVE</span>
+            </div>
+          </div>
+          <div class="mode-bar" role="group" aria-label="3D shape selector">
+            <button class="mode-btn active" data-shape="sphere">Sphere</button>
+            <button class="mode-btn" data-shape="torus">Torus</button>
+            <button class="mode-btn" data-shape="crystal">Crystal</button>
+          </div>
         </div>
-      </div>
-
-      <div class="hero-hint" aria-hidden="true">
-        <span class="hint-line"></span>
-        move the pointer &middot; click to shake it
-      </div>
-
-      <div class="stamp" aria-hidden="true">
-        <span>MIT</span>
-        <span>CHROMPET</span>
-        <span class="stamp-year">&#8217;29</span>
       </div>
     </section>
 
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>Python</span><span>&#9670;</span><span>TypeScript</span><span>&#9670;</span><span>Java</span><span>&#9670;</span><span>C++</span><span>&#9670;</span><span>PostgreSQL</span><span>&#9670;</span><span>FastAPI</span><span>&#9670;</span><span>React</span><span>&#9670;</span><span>Redis</span><span>&#9670;</span><span>Docker</span><span>&#9670;</span><span>SQL</span><span>&#9670;</span>
-        <span>Python</span><span>&#9670;</span><span>TypeScript</span><span>&#9670;</span><span>Java</span><span>&#9670;</span><span>C++</span><span>&#9670;</span><span>PostgreSQL</span><span>&#9670;</span><span>FastAPI</span><span>&#9670;</span><span>React</span><span>&#9670;</span><span>Redis</span><span>&#9670;</span><span>Docker</span><span>&#9670;</span><span>SQL</span><span>&#9670;</span>
+    <!-- PROJECTS -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-label">01 / Selected Work</span>
+          <h2>Featured Projects</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card tilt">
+            <div class="card-top">
+              <h3>QueryLens</h3>
+              <a class="card-link" href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+            <p>Full-stack PostgreSQL performance monitoring and query analysis platform. Tracks <code>pg_stat_statements</code>, inspects <code>EXPLAIN</code> plans safely, stores snapshots, and raises regression alerts.</p>
+            <div class="tags">
+              <span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span>
+            </div>
+          </article>
+
+          <article class="card tilt">
+            <div class="card-top">
+              <h3>HookFlow</h3>
+              <a class="card-link" href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+            <p>Webhook delivery service built for reliability with automatic retries, HMAC-signed requests, idempotent handling, replay support, and full delivery logs.</p>
+            <div class="tags">
+              <span>TypeScript</span><span>Node.js</span><span>Queues</span><span>Webhooks</span>
+            </div>
+          </article>
+
+          <article class="card tilt">
+            <div class="card-top">
+              <h3>Later</h3>
+              <a class="card-link" href="https://github.com/sabareeshwaran1302/Later" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+            <p>Watches scholarship, internship, and college notice pages automatically and reminds students before deadlines pass.</p>
+            <div class="tags">
+              <span>TypeScript</span><span>Automation</span><span>Reminders</span>
+            </div>
+          </article>
+
+          <article class="card tilt">
+            <div class="card-top">
+              <h3>RapidAid</h3>
+              <a class="card-link" href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">GitHub &#8599;</a>
+            </div>
+            <p>Emergency response system that ranks incoming requests, assigns the nearest ambulance, routes it efficiently, and picks a hospital with the right capacity.</p>
+            <div class="tags">
+              <span>JavaScript</span><span>DSA</span><span>Routing</span>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-
-    <!-- ABOUT -->
-    <section class="section about" id="about">
-      <div class="sec-head">
-        <span class="sec-num">01</span>
-        <h2>About</h2>
-      </div>
-      <div class="about-grid">
-        <div class="about-text">
-          <p class="drop">
-            I am a second-year Computer Science student at Madras Institute of Technology,
-            Anna University, in Chrompet. I got into backend work the usual way: I wanted
-            to see how things feel when they break, and then I wanted to fix them.
-          </p>
-          <p>
-            That turned into QueryLens, a PostgreSQL monitoring platform that collects slow-query
-            data, takes snapshots and raises alerts. Along the way I wrote HookFlow, an event
-            delivery service that retries failed webhooks and signs every request, and a few
-            smaller tools for emergency routing and grading.
-          </p>
-          <p>
-            Outside of code, I volunteer with the National Service Scheme at college. I keep
-            a running log of DSA patterns and my own mistakes in a GitHub repo, because
-            writing it down is how I remember it.
-          </p>
-        </div>
-        <aside class="facts" aria-label="Quick facts">
-          <div class="fact">
-            <span class="fact-k">Now</span>
-            <span class="fact-v">2nd year CSE, MIT Chrompet</span>
-          </div>
-          <div class="fact">
-            <span class="fact-k">Focus</span>
-            <span class="fact-v">Backend, databases, distributed systems</span>
-          </div>
-          <div class="fact">
-            <span class="fact-k">Daily drivers</span>
-            <span class="fact-v">Python, TypeScript, C++, Postgres</span>
-          </div>
-          <div class="fact">
-            <span class="fact-k">Also</span>
-            <span class="fact-v">NSS student volunteer</span>
-          </div>
-          <div class="fact">
-            <span class="fact-k">Base</span>
-            <span class="fact-v">Chennai, Tamil Nadu</span>
-          </div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section work" id="work">
-      <div class="sec-head">
-        <span class="sec-num">02</span>
-        <h2>Selected work</h2>
-      </div>
-      <p class="sec-intro">Three projects I would show first. The rest live on <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">github.com/sabareeshwaran1302</a>.</p>
-
-      <article class="project featured reveal">
-        <div class="p-head">
-          <span class="p-index">01</span>
-          <h3><a href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">QueryLens</a></h3>
-          <span class="p-tag">Python &middot; FastAPI &middot; React &middot; PostgreSQL</span>
-        </div>
-        <p class="p-desc">
-          A performance monitoring platform for PostgreSQL. It reads statistics from
-          <code>pg_stat_statements</code>, tracks query snapshots over time and raises alerts
-          when a query starts to misbehave. It has a separate API and dashboard, encrypted
-          storage for monitored database passwords, and guards against SSRF when it connects
-          to a database you add.
-        </p>
-        <div class="p-foot">
-          <span class="p-meta">Backend + frontend + Docker setup</span>
-          <a class="p-link" href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">Read the code &#8599;</a>
-        </div>
-      </article>
-
-      <article class="project featured reveal">
-        <div class="p-head">
-          <span class="p-index">02</span>
-          <h3><a href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">HookFlow</a></h3>
-          <span class="p-tag">TypeScript &middot; Webhooks &middot; Retries</span>
-        </div>
-        <p class="p-desc">
-          An event delivery service for app-to-app notifications. You post an event once.
-          HookFlow makes sure the receiver gets it: it retries when the receiver is down,
-          signs each request so the receiver can trust it, and records every attempt so
-          you can answer "what happened to that event?".
-        </p>
-        <div class="p-foot">
-          <span class="p-meta">Reliable delivery, one event at a time</span>
-          <a class="p-link" href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">Read the code &#8599;</a>
-        </div>
-      </article>
-
-      <article class="project featured reveal">
-        <div class="p-head">
-          <span class="p-index">03</span>
-          <h3><a href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">RapidAid</a></h3>
-          <span class="p-tag">HTML &middot; JavaScript &middot; DSA</span>
-        </div>
-        <p class="p-desc">
-          An emergency response system built around data structures and algorithms.
-          It ranks incoming emergency requests, assigns the nearest free ambulance,
-          finds a fast route and picks a hospital that has the capacity and the care
-          the patient needs.
-        </p>
-        <div class="p-foot">
-          <span class="p-meta">Built for a hackathon sprint</span>
-          <a class="p-link" href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">Read the code &#8599;</a>
-        </div>
-      </article>
     </section>
 
     <!-- OPEN SOURCE -->
-    <section class="section oss" id="open-source">
-      <div class="sec-head">
-        <span class="sec-num">03</span>
-        <h2>Open source</h2>
+    <section class="section" id="open-source">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-label">02 / Contributions</span>
+          <h2>Open-Source Pull Requests</h2>
+        </div>
+
+        <div class="pr-list">
+          <a class="pr-row" href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">
+            <span class="badge-merged">Merged</span>
+            <span class="pr-repo">mchittineni/fde-from-scratch #42</span>
+            <span class="pr-title">Keep scroll-reveal sections visible when printing</span>
+          </a>
+          <a class="pr-row" href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">
+            <span class="badge-merged">Merged</span>
+            <span class="pr-repo">mchittineni/fde-from-scratch #41</span>
+            <span class="pr-title">Describe tied pillar scores as balanced</span>
+          </a>
+          <a class="pr-row" href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">
+            <span class="badge-merged">Merged</span>
+            <span class="pr-repo">mchittineni/tf-arch-diagram-generator #68</span>
+            <span class="pr-title">Answer 400 for request paths URL cannot parse</span>
+          </a>
+          <a class="pr-row" href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">
+            <span class="badge-merged">Merged</span>
+            <span class="pr-repo">s1mpLyy/halftone #48</span>
+            <span class="pr-title">Keep Color Balance and Black &amp; White adjustment layers in PSD files</span>
+          </a>
+          <a class="pr-row" href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">
+            <span class="badge-merged">Merged</span>
+            <span class="pr-repo">s1mpLyy/halftone #47</span>
+            <span class="pr-title">Open PSB files and refuse ones a browser canvas cannot hold</span>
+          </a>
+        </div>
       </div>
-      <p class="sec-intro">Fixes I sent to projects I use. All five are merged into the main code.</p>
-
-      <ul class="oss-list">
-        <li class="oss-item">
-          <span class="oss-state merged">Merged</span>
-          <div class="oss-top">
-            <a class="oss-title" href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">fix(cli): answer 400 for request paths URL cannot parse</a>
-            <span class="oss-repo">mchittineni/tf-arch-diagram-generator &middot; #68</span>
-          </div>
-          <p class="oss-desc">A request for <code>//</code> now gets a 400 response with the usual security headers, and the server keeps running. The fix is part of release 1.4.5.</p>
-          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 2 commits, 26 lines added</span>
-        </li>
-
-        <li class="oss-item">
-          <span class="oss-state merged">Merged</span>
-          <div class="oss-top">
-            <a class="oss-title" href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">fix: describe tied pillar scores as balanced</a>
-            <span class="oss-repo">mchittineni/fde-from-scratch &middot; #41</span>
-          </div>
-          <p class="oss-desc">When two pillar scores are equal, the result now says they are balanced instead of showing an invented strength or gap.</p>
-          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 2 commits, 63 lines added</span>
-        </li>
-
-        <li class="oss-item">
-          <span class="oss-state merged">Merged</span>
-          <div class="oss-top">
-            <a class="oss-title" href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">fix: keep scroll-reveal sections visible when printing</a>
-            <span class="oss-repo">mchittineni/fde-from-scratch &middot; #42</span>
-          </div>
-          <p class="oss-desc">Sections that fade in on scroll now stay visible on paper and in the print preview.</p>
-          <span class="oss-meta">Merged 25 Dec 2026 &middot; approved by the maintainer &middot; 3 commits, 23 lines added</span>
-        </li>
-
-        <li class="oss-item">
-          <span class="oss-state merged">Merged</span>
-          <div class="oss-top">
-            <a class="oss-title" href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">Open PSB files, and refuse the ones a browser canvas can't hold</a>
-            <span class="oss-repo">s1mpLyy/halftone &middot; #47</span>
-          </div>
-          <p class="oss-desc">Lets the Photoshop editor read large PSB documents, and shows a clear message when a file is too big for the browser to load.</p>
-          <span class="oss-meta">Merged 26 Dec 2026 &middot; closes issue #18 &middot; 1 commit, 58 lines added</span>
-        </li>
-
-        <li class="oss-item">
-          <span class="oss-state merged">Merged</span>
-          <div class="oss-top">
-            <a class="oss-title" href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">Keep Color Balance and Black &amp; White adjustment layers in PSD files</a>
-            <span class="oss-repo">s1mpLyy/halftone &middot; #48</span>
-          </div>
-          <p class="oss-desc">Saves and reloads Color Balance and Black &amp; White adjustment layers in PSD files without losing them.</p>
-          <span class="oss-meta">Merged 28 Dec 2026 &middot; closes issue #17 &middot; 3 commits, 70 lines added</span>
-        </li>
-      </ul>
     </section>
 
-    <!-- MARKS -->
-    <section class="section marks" id="marks">
-      <div class="sec-head">
-        <span class="sec-num">04</span>
-        <h2>Academic record</h2>
-      </div>
-      <div class="ledger reveal">
-        <div class="ledger-row">
-          <span class="l-name">Semester 1</span>
-          <span class="l-score">8.8<small>GPA</small></span>
-          <span class="l-note">MIT, Chrompet</span>
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="sec-head">
+          <span class="sec-label">03 / Background</span>
+          <h2>About &amp; Practice</h2>
         </div>
-        <div class="ledger-row">
-          <span class="l-name">Semester 2</span>
-          <span class="l-score">9.0<small>GPA</small></span>
-          <span class="l-note">MIT, Chrompet</span>
-        </div>
-        <div class="ledger-row total">
-          <span class="l-name">CGPA</span>
-          <span class="l-score">8.9<small>/10</small></span>
-          <span class="l-note">First year complete</span>
+
+        <div class="grid-2 about-grid">
+          <div class="card">
+            <h3>Engineer in progress</h3>
+            <p>Second-year Computer Science student at Madras Institute of Technology, Anna University (Chrompet, Chennai). I focus on backend engineering, database performance, distributed reliability, and clean open-source fixes.</p>
+            <p class="muted">Outside code, I volunteer with the National Service Scheme (NSS) at college.</p>
+          </div>
+          <div class="card">
+            <h3>Practice Repositories</h3>
+            <div class="link-stack">
+              <a href="https://github.com/sabareeshwaran1302/DSA" target="_blank" rel="noopener"><span>DSA</span><span>Patterns, complexity &amp; notes &#8599;</span></a>
+              <a href="https://github.com/sabareeshwaran1302/Leetcode" target="_blank" rel="noopener"><span>Leetcode</span><span>C++ problem solutions &#8599;</span></a>
+              <a href="https://github.com/sabareeshwaran1302/Java" target="_blank" rel="noopener"><span>Java</span><span>Core Java practice &#8599;</span></a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section contact" id="contact">
-      <div class="sec-head">
-        <span class="sec-num">05</span>
-        <h2>Say hello</h2>
-      </div>
-      <div class="contact-grid">
-        <div>
-          <p class="contact-big">Open to internships, team projects and good arguments about databases.</p>
-          <p class="contact-sub">The fastest way to reach me is email. I reply on the same day, usually.</p>
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <span class="sec-label">04 / Get in touch</span>
+            <h2>Let&rsquo;s build something solid.</h2>
+            <p class="muted">Open to internships, backend collaborations, and open-source work.</p>
+          </div>
+          <div class="contact-actions">
+            <button class="btn btn-primary" id="copyEmail" data-mail="sabareeshwaran2568@gmail.com">Copy Email</button>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+            <a class="btn btn-ghost" href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">GitHub &#8599;</a>
+          </div>
         </div>
-        <ul class="contact-list">
-          <li>
-            <span class="c-k">Email</span>
-            <span class="c-v">
-              <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sabareeshwaran2568@gmail.com" target="_blank" rel="noopener">sabareeshwaran2568@gmail.com</a>
-              <button class="copy-btn" id="copyEmail" type="button" data-mail="sabareeshwaran2568@gmail.com">Copy</button>
-            </span>
-          </li>
-          <li>
-            <span class="c-k">Phone</span>
-            <a href="tel:+916385253661">+91 63852 53661</a>
-          </li>
-          <li>
-            <span class="c-k">GitHub</span>
-            <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener">sabareeshwaran1302</a>
-          </li>
-          <li>
-            <span class="c-k">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener">Sabareeshwaran V</a>
-          </li>
-          <li>
-            <span class="c-k">Where</span>
-            <span>Chennai, Tamil Nadu, India</span>
-          </li>
-        </ul>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <span>Sabareeshwaran V &middot; <span id="year">2026</span></span>
-    <span class="foot-mid">Built by hand, one page at a time.</span>
-    <a href="#top">Back to top &#8593;</a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>&copy; <span id="year">2026</span> Sabareeshwaran V</span>
+      <a href="#top">Back to top &#8593;</a>
+    </div>
   </footer>
 
-  <script src="main.js?v=12"></script>
+  <script src="main.js?v=20"></script>
 </body>
 </html>
