@@ -85,9 +85,9 @@
   var dust = [];         // depth dust
   var ripples = [];      // click rings
 
-  var INK = "23, 20, 15";
-  var ACCENT = "200, 67, 31";
-  var GREEN = "30, 77, 62";
+  var INK = "232, 236, 244";
+  var ACCENT = "255, 107, 53";
+  var GREEN = "45, 212, 191";
 
   // Deterministic random so the layout is the same on each load
   var seed = 20261222;
