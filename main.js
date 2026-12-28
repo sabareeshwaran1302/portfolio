@@ -767,6 +767,34 @@
     draw(nowMs);
     requestAnimationFrame(frame);
   }
+  // ---------- Interactive 3D tilt cards (pointer devices only) ----------
+  var finePointer = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (!reduceMotion && finePointer) {
+    var tiltTargets = document.querySelectorAll(".project, .oss-list, .contact-list");
+    tiltTargets.forEach(function (card) {
+      card.classList.add("tilt-card");
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width;
+        var py = (e.clientY - r.top) / r.height;
+        var ry = (px - 0.5) * 6.5;
+        var rx = (0.5 - py) * 5.5;
+        card.style.setProperty("--rx", rx.toFixed(2) + "deg");
+        card.style.setProperty("--ry", ry.toFixed(2) + "deg");
+        card.style.setProperty("--tz", "8px");
+        card.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", (py * 100).toFixed(1) + "%");
+        card.classList.add("is-tilting");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--rx", "0deg");
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--tz", "0px");
+        card.classList.remove("is-tilting");
+      });
+    });
+  }
+
   started = true;
   frame(performance.now());
 })();
