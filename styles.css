@@ -441,6 +441,64 @@ h2 {
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 
+/* ---------- 3D depth & interactive tilt ---------- */
+.project,
+.oss-list,
+.contact-list,
+.stamp {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+.tilt-card {
+  position: relative;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+}
+
+.tilt-card::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  pointer-events: none;
+  border-radius: 6px;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(200, 67, 31, 0.08),
+    transparent 62%
+  );
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.tilt-card.is-tilting {
+  transition: transform 0.08s ease-out, box-shadow 0.25s ease;
+  box-shadow:
+    0 0 0 18px var(--paper),
+    0 22px 44px -18px rgba(23, 20, 15, 0.22),
+    0 8px 16px -10px rgba(200, 67, 31, 0.14);
+}
+
+.tilt-card.is-tilting::after {
+  opacity: 1;
+}
+
+.project .p-head,
+.project .p-desc,
+.project .p-foot {
+  transform: translateZ(14px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .stamp {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stamp:hover {
+    transform: perspective(600px) rotateX(10deg) rotateY(-12deg) scale(1.06);
+  }
+}
+
 /* ---------- Focus ---------- */
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 2px solid var(--accent);
