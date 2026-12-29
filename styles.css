@@ -22,7 +22,8 @@
   --accent-rgb: 201, 255, 59;
   --accent-ink: #080a07;
   --accent-2-rgb: 85, 224, 255;
-  --section-bg: rgba(8, 10, 7, 0.42);
+  --section-bg: rgba(8, 10, 7, 0.55);
+  --section-grad: linear-gradient(100deg, rgba(8, 10, 7, 0.88) 0%, rgba(8, 10, 7, 0.74) 58%, rgba(8, 10, 7, 0.26) 100%);
   --grid-line: rgba(255, 255, 255, 0.045);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
   --radius: 4px;
@@ -43,7 +44,8 @@ html[data-theme="light"] {
   --accent-rgb: 70, 106, 0;
   --accent-ink: #0c1200;
   --accent-2-rgb: 11, 122, 138;
-  --section-bg: rgba(240, 239, 230, 0.58);
+  --section-bg: rgba(240, 239, 230, 0.66);
+  --section-grad: linear-gradient(100deg, rgba(240, 239, 230, 0.92) 0%, rgba(240, 239, 230, 0.80) 58%, rgba(240, 239, 230, 0.32) 100%);
   --grid-line: rgba(17, 20, 14, 0.055);
   --shadow: 0 24px 70px rgba(30, 30, 10, 0.16);
 }
@@ -87,7 +89,7 @@ html.no-webgl body::before {
 .bg-grid {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
-    radial-gradient(circle at 71% 47%, rgba(var(--accent-rgb), 0.10), transparent 44%),
+    radial-gradient(circle at 83% 50%, rgba(var(--accent-rgb), 0.11), transparent 44%),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 100% 100%, 80px 80px, 80px 80px;
@@ -180,7 +182,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 .rail a:hover { color: var(--fg-strong); }
 .rail a.active { color: var(--accent); transform: scale(1.12); }
 .rail a.active span { color: var(--accent); }
-@media (max-width: 1320px) { .rail { display: none; } }
+@media (max-width: 1400px) { .rail { display: none; } }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -188,10 +190,7 @@ html[data-theme="light"] .icon-moon { display: none; }
   display: flex; flex-direction: column; justify-content: center;
   padding: 72px 0 40px; position: relative;
 }
-.hero-inner { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 900px; margin-left: auto; margin-right: auto; }
-@media (min-width: 1025px) {
-  .hero-inner { max-width: none; width: 100%; }
-}
+.hero-inner { flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 10px; align-self: flex-start;
   font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
@@ -207,7 +206,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(56px, 11.5vw, 148px);
+  font-size: clamp(50px, 9.2vw, 124px);
   line-height: 0.88; letter-spacing: -0.045em; font-weight: 700;
   margin: 0 0 22px; color: var(--fg-strong);
   text-transform: uppercase;
@@ -243,6 +242,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 .btn-ghost:hover { color: var(--fg); }
 
 .hero-foot {
+  width: 100%;
   display: flex; align-items: flex-end; justify-content: space-between;
   gap: 24px; flex-wrap: wrap; padding-top: 48px;
 }
@@ -250,7 +250,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 .stat { display: flex; flex-direction: column; gap: 2px; }
 .stat strong { font-size: 26px; color: var(--fg-strong); letter-spacing: -0.03em; line-height: 1.1; }
 .stat span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.hero-hint { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding-bottom: 6px; }
+.hero-hint { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); padding: 0; margin: 26px 0 0; }
 
 /* ---------- Ticker ---------- */
 .ticker {
@@ -274,7 +274,7 @@ html[data-theme="light"] .icon-moon { display: none; }
 /* ---------- Sections ---------- */
 .section {
   padding: 110px 0; position: relative;
-  background: var(--section-bg);
+  background: var(--section-grad);
   border-top: 1px solid var(--line);
   backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);
 }

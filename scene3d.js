@@ -475,36 +475,68 @@
   window.addEventListener("scroll", pickSection, { passive: true });
   pickSection();
 
-  function fieldCenter() {
-    if (W > 1024) return [W * 0.71, H * 0.47];
-    return [W * 0.5, H * 0.40];
+  // Sculpture home: open right area of the hero, right edge of other sections.
+  var centerX = 0, centerY = 0, centerInit = false;
+  function targetCenter() {
+    var desktop = W > 1024;
+    if (activeSection === "hero") {
+      return desktop ? [W * 0.84, H * 0.50] : [W * 0.5, H * 0.36];
+    }
+    return desktop ? [W * 1.07, H * 0.50] : [W * 1.02, H * 0.55];
   }
+  function fieldCenter() { return [centerX, centerY]; }
   function fieldScale() {
-    return Math.max(120, Math.min(Math.min(W, H) * 0.32, 340));
+    if (W > 1024) return Math.max(130, Math.min(H * 0.34, W * 0.24, 400));
+    return Math.max(110, Math.min(W * 0.46, H * 0.30));
   }
 
   var targetYaw = 0, targetPitch = 0.28;
   var curYaw = 0, curPitch = 0.28;
+  var manualYaw = 0, manualPitch = 0;
+  var velYaw = 0, velPitch = 0;
+  var dragging = false, dragX = 0, dragY = 0;
   var pointerWorld = [10, 10], pointerStrength = 0, pointerTarget = 0;
   var pulse = 0;
 
-  if (finePointer) {
-    window.addEventListener("pointermove", function (e) {
-      var nx = e.clientX / W - 0.5;
-      var ny = e.clientY / H - 0.5;
-      targetYaw = nx * 0.9;
-      targetPitch = 0.28 + ny * 0.36;
-      var c = fieldCenter();
-      var s = fieldScale() * 0.548;
-      pointerWorld = [(e.clientX - c[0]) / s, -(e.clientY - c[1]) / s];
-      pointerTarget = 1;
-    }, { passive: true });
-    window.addEventListener("pointerleave", function () { pointerTarget = 0; });
+  function isInteractive(t) {
+    return !!(t && t.closest && t.closest("a,button,input,textarea,select,kbd,.drawer,.cmd-box,.work-card,.oss-card,.lab-shell,.spec-card,.topbar,.rail"));
   }
 
+  window.addEventListener("pointermove", function (e) {
+    if (dragging) {
+      var dx = e.clientX - dragX;
+      var dy = e.clientY - dragY;
+      dragX = e.clientX;
+      dragY = e.clientY;
+      manualYaw += dx * 0.008;
+      manualPitch = Math.max(-1.0, Math.min(1.0, manualPitch + dy * 0.005));
+      velYaw = dx * 0.38;
+      velPitch = dy * 0.24;
+      return;
+    }
+    if (!finePointer) return;
+    var nx = e.clientX / W - 0.5;
+    var ny = e.clientY / H - 0.5;
+    targetYaw = nx * 0.9;
+    targetPitch = 0.28 + ny * 0.36;
+    var c = fieldCenter();
+    var s = fieldScale() * 0.548;
+    pointerWorld = [(e.clientX - c[0]) / s, -(e.clientY - c[1]) / s];
+    pointerTarget = 1;
+  }, { passive: true });
+  window.addEventListener("pointerleave", function () { pointerTarget = 0; });
+  window.addEventListener("pointerup", function () { dragging = false; });
+  window.addEventListener("pointercancel", function () { dragging = false; });
+
   window.addEventListener("pointerdown", function (e) {
-    var t = e.target;
-    if (t && t.closest && t.closest("a,button,input,textarea,select,kbd,.drawer,.cmd-box")) return;
+    if (isInteractive(e.target)) return;
+    if (e.pointerType === "mouse" && e.button === 0) {
+      dragging = true;
+      dragX = e.clientX;
+      dragY = e.clientY;
+      velYaw = 0;
+      velPitch = 0;
+    }
     pulse = 1;
   });
 
@@ -513,6 +545,7 @@
 
   // ---------- Frame state ----------
   var animTime = 0, spinAngle = 0, camYaw = 0, camPitch = 0.28, camRoll = 0;
+  var pointerPitch = 0;
 
   // ---------- Draw ----------
   var PT_LAYOUT = [{ n: "aUV", s: 2, o: 0, st: 16 }, { n: "aMeta", s: 2, o: 2, st: 16 }];
@@ -593,14 +626,28 @@
       ink[ci] += (tInk[ci] - ink[ci]) * ck;
     }
 
-    // camera + pointer
+    // sculpture position eases to its home (hero right area -> right edge)
+    var tc = targetCenter();
+    if (!centerInit) { centerX = tc[0]; centerY = tc[1]; centerInit = true; }
+    var posK = Math.min(1, dt * 2.4);
+    centerX += (tc[0] - centerX) * posK;
+    centerY += (tc[1] - centerY) * posK;
+
+    // camera + pointer + drag inertia
     var pk = Math.min(1, dt * 3.5);
     curYaw += (targetYaw - curYaw) * pk;
     curPitch += (targetPitch - curPitch) * pk;
+    if (!dragging) {
+      manualYaw += velYaw * dt;
+      manualPitch = Math.max(-1.0, Math.min(1.0, manualPitch + velPitch * dt));
+      var damp = Math.pow(0.92, dt * 60);
+      velYaw *= damp;
+      velPitch *= damp;
+    }
     pointerStrength += (pointerTarget - pointerStrength) * Math.min(1, dt * 4);
     animTime = reduceMotion ? 0 : tSec;
-    camYaw = curYaw + (reduceMotion ? 0 : Math.sin(tSec * 0.21) * 0.20 + tSec * 0.08);
-    camPitch = curPitch + (reduceMotion ? 0 : Math.sin(tSec * 0.17) * 0.05);
+    camYaw = manualYaw + curYaw + (reduceMotion ? 0 : Math.sin(tSec * 0.21) * 0.20 + tSec * 0.08);
+    camPitch = 0.28 + manualPitch + (reduceMotion ? 0 : Math.sin(tSec * 0.17) * 0.05);
     camRoll = reduceMotion ? 0 : Math.sin(tSec * 0.13) * 0.045;
     spinAngle = reduceMotion ? 0.6 : tSec * 0.32;
     if (reduceMotion) pulse = 0;
@@ -629,8 +676,8 @@
     // 3. glowing wire lattice + orbital rings on top
     gl.blendFunc(gl.SRC_ALPHA, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     drawLayer(progWire, wireBuffer, MESH_LAYOUT, gl.LINES, wireVerts, { inflate: 1.004, opacity: light ? 0.45 : 0.55 });
-    drawLayer(progRing, ringBuffer, RING_LAYOUT, gl.LINES, ringVerts, { opacity: light ? 0.7 : 0.9 });
-    drawLayer(progRingDot, ringBuffer, RING_LAYOUT, gl.POINTS, ringVerts, { opacity: light ? 0.65 : 0.85, size: 2.8 });
+    drawLayer(progRing, ringBuffer, RING_LAYOUT, gl.LINES, ringVerts, { opacity: light ? 0.75 : 1.0 });
+    drawLayer(progRingDot, ringBuffer, RING_LAYOUT, gl.POINTS, ringVerts, { opacity: light ? 0.7 : 0.95, size: 3.2 });
 
     requestAnimationFrame(frame);
   }
