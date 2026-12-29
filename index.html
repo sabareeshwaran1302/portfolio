@@ -1,441 +1,70 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sabareeshwaran V — Systems &amp; Backend Engineer</title>
-  <meta name="description" content="Portfolio of Sabareeshwaran V, CSE student at Madras Institute of Technology, Chennai (8.9 CGPA). Builder of QueryLens, HookFlow, Later, and RapidAid." />
-  <meta name="theme-color" content="#080a07" />
-  <meta property="og:title" content="Sabareeshwaran V — Systems & Backend Engineer" />
-  <meta property="og:description" content="PostgreSQL observability, webhook reliability, automation, and open-source systems engineering." />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://sabareeshwaran1302.github.io/portfolio/" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=36" />
-</head>
-<body>
-  <!-- Signal elements -->
-  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
-  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-grid" aria-hidden="true"></div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabareeshwaran V — Computer Science Engineer &amp; Software Developer</title>
+    <meta
+      name="description"
+      content="Portfolio of Sabareeshwaran V, a Computer Science and Engineering student at Madras Institute of Technology, Anna University, Chennai. Reliable backend software, database observability, developer tools and open-source work."
+    />
+    <meta name="author" content="Sabareeshwaran V" />
+    <meta name="theme-color" content="#04060c" />
+    <link rel="canonical" href="https://sabareeshwaran1302.github.io/portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg" />
 
-  <!-- Top bar -->
-  <header class="topbar" id="topbar">
-    <div class="wrap topbar-inner">
-      <a class="logo" href="#top" aria-label="Home">
-        <span class="logo-mark">SV</span>
-        <span class="logo-name">sabareeshwaran<span class="logo-alt">.dev</span></span>
-      </a>
-      <nav class="nav" aria-label="Primary navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Work</a>
-        <a href="#lab">Lab</a>
-        <a href="#opensource">Open Source</a>
-        <a href="#academics">Academics</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="tools">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
-          <span class="icon-sun" aria-hidden="true">&#9728;</span>
-          <span class="icon-moon" aria-hidden="true">&#9790;</span>
-        </button>
-        <button class="cmd-trigger" id="cmdOpen" type="button" title="Command palette (Ctrl+K)">
-          <span class="mono">&gt;_</span><kbd class="mono">Ctrl K</kbd>
-        </button>
-      </div>
-    </div>
-  </header>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sabareeshwaran V" />
+    <meta property="og:title" content="Sabareeshwaran V — Computer Science Engineer &amp; Software Developer" />
+    <meta
+      property="og:description"
+      content="Building reliable software, exploring complex systems and creating meaningful developer tools."
+    />
+    <meta property="og:url" content="https://sabareeshwaran1302.github.io/portfolio/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sabareeshwaran V — Computer Science Engineer &amp; Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Building reliable software, exploring complex systems and creating meaningful developer tools."
+    />
 
-  <!-- Side section rail -->
-  <nav class="rail" aria-label="Section progress">
-    <a href="#about" data-rail="about"><span class="mono">01</span>About</a>
-    <a href="#projects" data-rail="projects"><span class="mono">02</span>Work</a>
-    <a href="#lab" data-rail="lab"><span class="mono">03</span>Lab</a>
-    <a href="#opensource" data-rail="opensource"><span class="mono">04</span>OSS</a>
-    <a href="#academics" data-rail="academics"><span class="mono">05</span>Study</a>
-    <a href="#contact" data-rail="contact"><span class="mono">06</span>Contact</a>
-  </nav>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Sora:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero" id="hero">
-      <div class="wrap hero-inner">
-        <div class="hero-eyebrow mono">
-          <span class="pulse-dot"></span>
-          <span>B.E. CSE &middot; MIT Chrompet, Chennai &middot; 2025&ndash;2029 &middot; 8.9 CGPA</span>
-        </div>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sabareeshwaran V",
+        "url": "https://sabareeshwaran1302.github.io/portfolio/",
+        "jobTitle": "Computer Science Engineer",
+        "alumniOf": "Madras Institute of Technology, Anna University",
+        "address": { "@type": "PostalAddress", "addressLocality": "Chennai", "addressCountry": "IN" },
+        "sameAs": [
+          "https://github.com/sabareeshwaran1302",
+          "https://www.linkedin.com/in/sabareeshwaran-v-6890b737a"
+        ]
+      }
+    </script>
 
-        <h1 class="hero-title">
-          <span class="k-line" data-kinetic>SABAREESH</span>
-          <span class="k-line" data-kinetic>WARAN <em>V.</em></span>
-        </h1>
-
-        <p class="hero-role mono">[ SYSTEMS &amp; BACKEND ENGINEER ]</p>
-
-        <p class="hero-desc">
-          I build the unglamorous core of software &mdash; PostgreSQL internals, webhook retry queues,
-          AST query guards, and clean open-source fixes. Drawn to reliability over novelty.
-        </p>
-
-        <div class="hero-cta">
-          <a class="btn btn-fill" href="#projects">View Work</a>
-          <a class="btn btn-line" href="#lab">Launch Lab</a>
-          <button class="btn btn-ghost" id="heroCopyEmail" type="button" data-mail="sabareeshwaran2568@gmail.com">Copy Email</button>
-        </div>
-        <p class="hero-hint mono">scroll to morph &middot; drag the sculpture to spin &middot; click to pulse</p>
-      </div>
-
-      <div class="wrap hero-foot">
-        <div class="hero-stats">
-          <div class="stat"><strong class="mono">04</strong><span>Flagship projects</span></div>
-          <div class="stat"><strong class="mono">05</strong><span>Merged OSS PRs</span></div>
-          <div class="stat"><strong class="mono">8.9</strong><span>CGPA / 10</span></div>
-          <div class="stat"><strong class="mono">NSS</strong><span>Student volunteer</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TICKER -->
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <span>RELIABILITY</span><i>&#10022;</i><span>POSTGRESQL</span><i>&#10022;</i><span>OPEN SOURCE</span><i>&#10022;</i>
-        <span>WEBHOOKS</span><i>&#10022;</i><span>BACKEND</span><i>&#10022;</i><span>CHENNAI</span><i>&#10022;</i>
-        <span>RELIABILITY</span><i>&#10022;</i><span>POSTGRESQL</span><i>&#10022;</i><span>OPEN SOURCE</span><i>&#10022;</i>
-        <span>WEBHOOKS</span><i>&#10022;</i><span>BACKEND</span><i>&#10022;</i><span>CHENNAI</span><i>&#10022;</i>
-      </div>
-    </div>
-
-    <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="sec-top">
-          <span class="kicker mono">01 / ABOUT</span>
-          <h2 class="sec-title">A second-year engineer obsessed with the boring parts that keep systems alive.</h2>
-        </div>
-        <div class="about-grid">
-          <p class="about-lead">
-            I am <strong>Sabareeshwaran V</strong>, a Computer Science student at Madras Institute of Technology,
-            Chennai. I work on backend systems, PostgreSQL observability, distributed queues, and developer tooling.
-            I contribute fixes upstream and write code that is easy to read and hard to break.
-          </p>
-          <ul class="about-ledger">
-            <li><span class="mono idx">A</span><span class="mono key">Location</span><span class="val">Chennai, India (IST)</span></li>
-            <li><span class="mono idx">B</span><span class="mono key">Focus</span><span class="val">Backend &middot; databases &middot; reliability</span></li>
-            <li><span class="mono idx">C</span><span class="mono key">Stack</span><span class="val">Python &middot; TypeScript &middot; PostgreSQL &middot; Redis</span></li>
-            <li><span class="mono idx">D</span><span class="mono key">Community</span><span class="val">NSS student volunteer, MIT Chrompet</span></li>
-            <li><span class="mono idx">E</span><span class="mono key">Open to</span><span class="val">Internships &middot; backend teams &middot; OSS sprints</span></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="section" id="projects">
-      <div class="wrap">
-        <div class="sec-top sec-top-row">
-          <div>
-            <span class="kicker mono">02 / WORK</span>
-            <h2 class="sec-title">Featured Projects</h2>
-          </div>
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button class="filter-btn active" data-filter="all" type="button">All (4)</button>
-            <button class="filter-btn" data-filter="systems" type="button">Systems &amp; DB</button>
-            <button class="filter-btn" data-filter="automation" type="button">Automation</button>
-            <button class="filter-btn" data-filter="algorithms" type="button">Algorithms</button>
-          </div>
-        </div>
-
-        <div class="work-grid" id="projectsGrid">
-          <article class="work-card" data-cat="systems" data-project="querylens">
-            <span class="work-watermark mono" aria-hidden="true">01</span>
-            <div class="work-top">
-              <span class="project-tag mono">Observability</span>
-              <span class="work-num mono">P/01</span>
-            </div>
-            <h3>QueryLens</h3>
-            <p>Full-stack PostgreSQL performance monitoring and query analyzer. Reads <code>pg_stat_statements</code>, tracks historical snapshots, enforces AST read-only <code>EXPLAIN</code> safety, and guards encrypted connections against SSRF.</p>
-            <div class="tags"><span>Python</span><span>FastAPI</span><span>React</span><span>PostgreSQL</span><span>Celery</span><span>Redis</span></div>
-            <div class="work-actions">
-              <button class="btn-line" data-open-project="querylens" type="button">Architecture &rarr;</button>
-              <a class="btn-line" href="https://github.com/sabareeshwaran1302/QueryLens" target="_blank" rel="noopener">GitHub &nearr;</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-cat="systems" data-project="hookflow">
-            <span class="work-watermark mono" aria-hidden="true">02</span>
-            <div class="work-top">
-              <span class="project-tag mono">Reliability</span>
-              <span class="work-num mono">P/02</span>
-            </div>
-            <h3>HookFlow</h3>
-            <p>App-to-app webhook delivery engine built so no event gets lost. Signs every outbound request, retries failed endpoints with backoff, prevents duplicate processing, and logs every delivery attempt for inspection.</p>
-            <div class="tags"><span>TypeScript</span><span>Node.js</span><span>HMAC Signing</span><span>Retries</span></div>
-            <div class="work-actions">
-              <button class="btn-line" data-open-project="hookflow" type="button">Architecture &rarr;</button>
-              <a class="btn-line" href="https://github.com/sabareeshwaran1302/HookFlow" target="_blank" rel="noopener">GitHub &nearr;</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-cat="automation" data-project="later">
-            <span class="work-watermark mono" aria-hidden="true">03</span>
-            <div class="work-top">
-              <span class="project-tag mono">Monitoring</span>
-              <span class="work-num mono">P/03</span>
-            </div>
-            <h3>Later</h3>
-            <p>Automated deadline and page monitor for students. Watches scholarship portals, internship boards, and college notice pages for updates and delivers timely reminders before closing windows.</p>
-            <div class="tags"><span>TypeScript</span><span>Change Detection</span><span>Reminders</span></div>
-            <div class="work-actions">
-              <button class="btn-line" data-open-project="later" type="button">Architecture &rarr;</button>
-              <a class="btn-line" href="https://github.com/sabareeshwaran1302/Later" target="_blank" rel="noopener">GitHub &nearr;</a>
-            </div>
-          </article>
-
-          <article class="work-card" data-cat="algorithms" data-project="rapidaid">
-            <span class="work-watermark mono" aria-hidden="true">04</span>
-            <div class="work-top">
-              <span class="project-tag mono">Dispatch DSA</span>
-              <span class="work-num mono">P/04</span>
-            </div>
-            <h3>RapidAid</h3>
-            <p>Emergency response triage and routing platform powered by data structures and graph algorithms. Ranks severity, dispatches the nearest free ambulance, computes optimal routes, and matches hospital capacity.</p>
-            <div class="tags"><span>JavaScript</span><span>Priority Queues</span><span>Shortest Path</span><span>HTML/CSS</span></div>
-            <div class="work-actions">
-              <button class="btn-line" data-open-project="rapidaid" type="button">Architecture &rarr;</button>
-              <a class="btn-line" href="https://github.com/sabareeshwaran1302/RapidAid" target="_blank" rel="noopener">GitHub &nearr;</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- LAB -->
-    <section class="section" id="lab">
-      <div class="wrap">
-        <div class="sec-top sec-top-row">
-          <div>
-            <span class="kicker mono">03 / LAB</span>
-            <h2 class="sec-title">Systems Reliability Lab</h2>
-          </div>
-          <p class="sec-note">Trigger real workflows modeled after QueryLens, HookFlow, Later, and RapidAid.</p>
-        </div>
-
-        <div class="lab-shell">
-          <div class="lab-controls">
-            <button class="lab-btn active" data-sim="querylens" type="button">
-              <span class="mono lab-tag">SQL</span>
-              <strong>QueryLens AST Guard</strong>
-              <small>Block unsafe SQL &amp; run safe EXPLAIN</small>
-            </button>
-            <button class="lab-btn" data-sim="hookflow" type="button">
-              <span class="mono lab-tag">HTTP</span>
-              <strong>HookFlow Retry Loop</strong>
-              <small>HMAC sign, catch 503, exponential backoff</small>
-            </button>
-            <button class="lab-btn" data-sim="later" type="button">
-              <span class="mono lab-tag">CRON</span>
-              <strong>Later Page Watcher</strong>
-              <small>Hash diff portal &amp; trigger deadline alert</small>
-            </button>
-            <button class="lab-btn" data-sim="rapidaid" type="button">
-              <span class="mono lab-tag">DSA</span>
-              <strong>RapidAid Dispatch Match</strong>
-              <small>Heap triage + graph route + ICU check</small>
-            </button>
-          </div>
-
-          <div class="lab-console">
-            <div class="console-head">
-              <span class="win-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-              <span class="mono console-title" id="simTitle">querylens-pipeline.log</span>
-              <button class="btn-run mono" id="simRun" type="button">&#9654; Run</button>
-            </div>
-            <div class="console-steps" id="simSteps"></div>
-            <pre class="console-log mono" id="simOutput"></pre>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- OPEN SOURCE -->
-    <section class="section" id="opensource">
-      <div class="wrap">
-        <div class="sec-top sec-top-row">
-          <div>
-            <span class="kicker mono">04 / OPEN SOURCE</span>
-            <h2 class="sec-title">Upstream Pull Requests</h2>
-          </div>
-          <span class="oss-counter mono">5 / 5 MERGED</span>
-        </div>
-
-        <div class="oss-grid">
-          <a class="oss-card" href="https://github.com/mchittineni/tf-arch-diagram-generator/pull/68" target="_blank" rel="noopener">
-            <div class="oss-top">
-              <span class="oss-badge mono">MERGED &middot; v1.4.5</span>
-              <span class="oss-repo mono">#68 &nearr;</span>
-            </div>
-            <h3>fix(cli): answer 400 for request paths URL cannot parse</h3>
-            <p>Malformed <code>//</code> request paths now return HTTP 400 with security headers intact instead of crashing the server.</p>
-            <span class="oss-repo mono">mchittineni/tf-arch-diagram-generator</span>
-          </a>
-
-          <a class="oss-card" href="https://github.com/mchittineni/fde-from-scratch/pull/41" target="_blank" rel="noopener">
-            <div class="oss-top">
-              <span class="oss-badge mono">MERGED</span>
-              <span class="oss-repo mono">#41 &nearr;</span>
-            </div>
-            <h3>fix: describe tied pillar scores as balanced</h3>
-            <p>Equal diagnostic pillar scores now accurately report as balanced rather than inventing an artificial strength or gap.</p>
-            <span class="oss-repo mono">mchittineni/fde-from-scratch</span>
-          </a>
-
-          <a class="oss-card" href="https://github.com/mchittineni/fde-from-scratch/pull/42" target="_blank" rel="noopener">
-            <div class="oss-top">
-              <span class="oss-badge mono">MERGED</span>
-              <span class="oss-repo mono">#42 &nearr;</span>
-            </div>
-            <h3>fix: keep scroll-reveal sections visible when printing</h3>
-            <p>Scroll-animated sections now remain crisp and visible in print mode and PDF exports.</p>
-            <span class="oss-repo mono">mchittineni/fde-from-scratch</span>
-          </a>
-
-          <a class="oss-card" href="https://github.com/s1mpLyy/halftone/pull/47" target="_blank" rel="noopener">
-            <div class="oss-top">
-              <span class="oss-badge mono">MERGED &middot; Closes #18</span>
-              <span class="oss-repo mono">#47 &nearr;</span>
-            </div>
-            <h3>Open PSB files, and refuse the ones a browser canvas can&rsquo;t hold</h3>
-            <p>Added large Photoshop PSB support with graceful canvas dimension checks and clear user feedback.</p>
-            <span class="oss-repo mono">s1mpLyy/halftone</span>
-          </a>
-
-          <a class="oss-card oss-wide" href="https://github.com/s1mpLyy/halftone/pull/48" target="_blank" rel="noopener">
-            <div class="oss-top">
-              <span class="oss-badge mono">MERGED &middot; Closes #17</span>
-              <span class="oss-repo mono">#48 &nearr;</span>
-            </div>
-            <h3>Keep Color Balance and Black &amp; White adjustment layers in PSD files</h3>
-            <p>Preserved Color Balance and Black &amp; White adjustment layer data across PSD save and reload cycles.</p>
-            <span class="oss-repo mono">s1mpLyy/halftone</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACADEMICS -->
-    <section class="section" id="academics">
-      <div class="wrap">
-        <div class="sec-top">
-          <span class="kicker mono">05 / ACADEMICS</span>
-          <h2 class="sec-title">Education, Practice &amp; Community</h2>
-        </div>
-
-        <div class="spec-grid">
-          <div class="spec-card">
-            <span class="spec-label mono">MIT CHROMPET &middot; ANNA UNIVERSITY</span>
-            <h3>Academic Record</h3>
-            <div class="gpa-list">
-              <div class="gpa-row"><span>Semester 1</span><strong class="mono">8.8 GPA</strong></div>
-              <div class="gpa-row"><span>Semester 2</span><strong class="mono">9.0 GPA</strong></div>
-              <div class="gpa-row gpa-total"><span>Overall CGPA</span><strong class="mono">8.9 / 10</strong></div>
-            </div>
-          </div>
-
-          <div class="spec-card">
-            <span class="spec-label mono">DAILY ENGINEERING</span>
-            <h3>Core Stack &amp; Focus</h3>
-            <p class="muted">Focused on backend systems, PostgreSQL observability, distributed queues, and clean TypeScript/Python tooling. Active NSS student volunteer at MIT Chrompet.</p>
-            <div class="tags">
-              <span>Python</span><span>TypeScript</span><span>C++</span><span>Java</span><span>PostgreSQL</span><span>Redis</span><span>Docker</span>
-            </div>
-          </div>
-
-          <div class="spec-card">
-            <span class="spec-label mono">PROBLEM SOLVING LOGS</span>
-            <h3>Practice Repositories</h3>
-            <div class="practice-links">
-              <a href="https://github.com/sabareeshwaran1302/DSA" target="_blank" rel="noopener"><span>DSA</span><span class="mono">Patterns &amp; notes &nearr;</span></a>
-              <a href="https://github.com/sabareeshwaran1302/Leetcode" target="_blank" rel="noopener"><span>Leetcode</span><span class="mono">C++ solutions &nearr;</span></a>
-              <a href="https://github.com/sabareeshwaran1302/Java" target="_blank" rel="noopener"><span>Java</span><span class="mono">Practice drills &nearr;</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section class="section section-contact" id="contact">
-      <div class="wrap">
-        <span class="kicker mono">06 / CONTACT</span>
-        <h2 class="contact-title">LET&rsquo;S BUILD<br />RELIABLE <em>SYSTEMS.</em></h2>
-        <div class="contact-main">
-          <div class="contact-mail">
-            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=sabareeshwaran2568@gmail.com" target="_blank" rel="noopener">sabareeshwaran2568@gmail.com</a>
-            <button class="copy-pill mono" id="copyEmail" data-mail="sabareeshwaran2568@gmail.com" type="button">Copy</button>
-          </div>
-          <p class="muted">Open to internships, backend teams &amp; OSS sprints. Fastest reply is via email &mdash; usually same day from Chennai, India.</p>
-        </div>
-        <div class="contact-links">
-          <a href="tel:+916385253661"><span class="mono cl-key">Phone</span><span>+91 63852 53661</span></a>
-          <a href="https://github.com/sabareeshwaran1302" target="_blank" rel="noopener"><span class="mono cl-key">GitHub</span><span>sabareeshwaran1302 &nearr;</span></a>
-          <a href="https://www.linkedin.com/in/sabareeshwaran-v-6890b737a" target="_blank" rel="noopener"><span class="mono cl-key">LinkedIn</span><span>Sabareeshwaran V &nearr;</span></a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>&copy; <span id="year">2026</span> Sabareeshwaran V &middot; MIT Chrompet</span>
-      <span class="mono"><span id="clock">--:--:-- IST</span></span>
-      <a class="mono" href="#top">Back to top &uarr;</a>
-    </div>
-  </footer>
-
-  <!-- ARCHITECTURE DRAWER MODAL -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden>
-    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
-      <div class="drawer-head">
-        <div>
-          <span class="spec-label mono" id="drawerCategory">System Architecture</span>
-          <h3 id="drawerTitle">Project</h3>
-        </div>
-        <button class="drawer-close" id="drawerClose" type="button" aria-label="Close architecture view">&times;</button>
-      </div>
-      <p class="drawer-desc" id="drawerDesc"></p>
-      <div class="drawer-block">
-        <span class="mono block-label">DATA FLOW PIPELINE</span>
-        <div class="flow-chain" id="drawerFlow"></div>
-      </div>
-      <div class="drawer-block">
-        <span class="mono block-label">ENGINEERING HIGHLIGHTS</span>
-        <ul class="drawer-list" id="drawerPoints"></ul>
-      </div>
-      <div class="drawer-foot">
-        <a class="btn btn-fill" id="drawerRepo" href="#" target="_blank" rel="noopener">Open Repository &nearr;</a>
-      </div>
-    </aside>
-  </div>
-
-  <!-- COMMAND PALETTE (Ctrl+K) -->
-  <div class="cmd-backdrop" id="cmdBackdrop" hidden>
-    <div class="cmd-box" role="dialog" aria-modal="true" aria-label="Command palette">
-      <div class="cmd-input-wrap">
-        <span class="mono">&gt;</span>
-        <input type="text" id="cmdInput" placeholder="Jump to section, run lab, switch theme, copy email..." autocomplete="off" />
-        <kbd class="mono">ESC</kbd>
-      </div>
-      <div class="cmd-list" id="cmdList"></div>
-    </div>
-  </div>
-
-  <!-- TOAST -->
-  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
-
-  <script src="scene3d.js?v=36"></script>
-  <script src="main.js?v=36"></script>
-</body>
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem("theme");
+          if (theme === "light" || theme === "dark") {
+            document.documentElement.setAttribute("data-theme", theme);
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script type="module" crossorigin src="/portfolio/assets/index-BIzzXmy7.js"></script>
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-CTuz2REq.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
