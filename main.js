@@ -71,7 +71,7 @@
     });
   });
 
-  // ---------- Scroll: progress, topbar, active section, rail, 3D morph ----------
+  // ---------- Scroll: progress, topbar, active section, rail ----------
   var progressEl = document.getElementById("scrollProgress");
   var topbar = document.getElementById("topbar");
   var SECTION_IDS = ["hero", "about", "projects", "lab", "opensource", "academics", "contact"];
@@ -100,6 +100,8 @@
       });
     }
   }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
 
   // ---------- Reveal on scroll ----------
   if (!reduceMotion && "IntersectionObserver" in window) {
@@ -128,6 +130,23 @@
       });
     });
   });
+
+  // ---------- 3D tilt on project cards ----------
+  if (finePointer && !reduceMotion) {
+    document.querySelectorAll(".work-card").forEach(function (card) {
+      card.addEventListener("pointermove", function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty("--ry", (px * 7).toFixed(2) + "deg");
+        card.style.setProperty("--rx", (-py * 6).toFixed(2) + "deg");
+      });
+      card.addEventListener("pointerleave", function () {
+        card.style.setProperty("--ry", "0deg");
+        card.style.setProperty("--rx", "0deg");
+      });
+    });
+  }
 
   // ---------- Architecture drawer ----------
   var ARCH = {
@@ -277,8 +296,6 @@
               kineticChars.push(sp);
             }
             node.replaceChild(frag, child);
-          } else if (child.nodeType === 1 && child.tagName !== "EM") {
-            walk(child);
           } else if (child.nodeType === 1) {
             walk(child);
           }
@@ -317,259 +334,4 @@
       }
     }, { passive: true });
   }
-
-  // ---------- Full-page 3D signal field (morphs with scroll) ----------
-  var canvas = document.getElementById("bgCanvas");
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext("2d");
-  var W = 0, H = 0, DPR = 1;
-  var camYaw = 0, camPitch = 0.26;
-  var targetYaw = 0, targetPitch = 0.26;
-
-  function resize() {
-    DPR = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth;
-    H = window.innerHeight;
-    canvas.width = Math.floor(W * DPR);
-    canvas.height = Math.floor(H * DPR);
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  }
-  resize();
-  window.addEventListener("resize", resize);
-
-  function accentRGB() { return currentTheme() === "light" ? "70, 106, 0" : "201, 255, 59"; }
-  function accent2RGB() { return currentTheme() === "light" ? "11, 122, 138" : "85, 224, 255"; }
-
-  // Slide the field right on wide screens so text stays readable
-  function fieldCenter() {
-    if (W > 1024) return { x: W * 0.71, y: H * 0.48 };
-    return { x: W * 0.5, y: H * 0.40 };
-  }
-  function fieldScale() {
-    return Math.max(110, Math.min(Math.min(W, H) * 0.24, 280));
-  }
-
-  // ---- Parametric shapes: sphere, torus, cube, octahedron ----
-  function shapeSphere(u, v) {
-    var phi = Math.PI * u, th = Math.PI * 2 * v;
-    return [Math.sin(phi) * Math.cos(th), Math.cos(phi), Math.sin(phi) * Math.sin(th) * 0.92];
-  }
-  function shapeTorus(u, v) {
-    var a = Math.PI * 2 * u, b = Math.PI * 2 * v;
-    var R = 0.80, r = 0.34;
-    return [(R + r * Math.cos(a)) * Math.cos(b), r * Math.sin(a), (R + r * Math.cos(a)) * Math.sin(b)];
-  }
-  function shapeCube(u, v) {
-    var p = shapeSphere(u, v);
-    var m = Math.max(Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2])) || 1;
-    return [(p[0] / m) * 0.86, (p[1] / m) * 0.86, (p[2] / m) * 0.86];
-  }
-  function shapeOcta(u, v) {
-    var p = shapeSphere(u, v);
-    var s = Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]) || 1;
-    return [(p[0] / s) * 1.06, (p[1] / s) * 1.06, (p[2] / s) * 1.06];
-  }
-  var SHAPES = [shapeSphere, shapeTorus, shapeCube, shapeOcta];
-  var SECTION_SHAPE = { hero: 0, about: 1, projects: 2, lab: 3, opensource: 2, academics: 1, contact: 0 };
-
-  var NU = 16, NV = 28;
-  var gridPts = []; // reused [i][j] = {x,y,z}
-  for (var gi = 0; gi <= NU; gi++) {
-    gridPts[gi] = [];
-    for (var gj = 0; gj <= NV; gj++) gridPts[gi][gj] = [0, 0, 0];
-  }
-
-  var shapeFrom = 0, shapeTo = 0, shapeBlend = 1;
-  function shapeTargetForSection(name) {
-    return SECTION_SHAPE[name] !== undefined ? SECTION_SHAPE[name] : 0;
-  }
-  // hook into scroll updates
-  var prevScrollUpdate = updateScroll;
-  updateScroll = function () {
-    prevScrollUpdate();
-    var target = shapeTargetForSection(activeSection);
-    if (target !== shapeTo) {
-      shapeFrom = shapeBlend > 0.5 ? shapeTo : shapeFrom;
-      shapeTo = target;
-      shapeBlend = 0;
-    }
-  };
-  window.addEventListener("scroll", updateScroll, { passive: true });
-  updateScroll();
-
-  // Ambient drifting dust points
-  var dust = [];
-  for (var di = 0; di < 70; di++) {
-    var th = Math.random() * Math.PI * 2;
-    var ph = Math.acos(2 * Math.random() - 1);
-    var rr = 1.45 + Math.random() * 1.5;
-    dust.push({
-      th: th, ph: ph, r: rr,
-      sp: 0.08 + Math.random() * 0.22,
-      size: 0.6 + Math.random() * 1.2
-    });
-  }
-
-  var pulses = [];
-  function emitPulse() {
-    pulses.push({ r: 8, a: 0.75 });
-    if (pulses.length > 5) pulses.shift();
-  }
-  var heroEl = document.getElementById("hero");
-  if (heroEl) {
-    heroEl.addEventListener("click", function (e) {
-      if (e.target && e.target.closest && e.target.closest("button,a")) return;
-      emitPulse();
-    });
-  }
-
-  if (finePointer) {
-    window.addEventListener("pointermove", function (e) {
-      var nx = e.clientX / W - 0.5;
-      var ny = e.clientY / H - 0.5;
-      targetYaw = nx * 0.7;
-      targetPitch = 0.26 + ny * 0.35;
-    }, { passive: true });
-  }
-
-  function project(x, y, z, yaw, pitch, scale, cx, cy) {
-    var cyaw = Math.cos(yaw), syaw = Math.sin(yaw);
-    var cp = Math.cos(pitch), sp = Math.sin(pitch);
-    var x1 = x * cyaw - z * syaw;
-    var z1 = x * syaw + z * cyaw;
-    var y2 = y * cp - z1 * sp;
-    var z2 = y * sp + z1 * cp;
-    var fov = 3.6;
-    var pf = fov / (fov + z2 + 2.6);
-    return { x: cx + x1 * scale * pf, y: cy - y2 * scale * pf, z: z2, s: pf };
-  }
-
-  var tStart = performance.now();
-  var lastT = tStart;
-  function frame(now) {
-    var tSec = (now - tStart) * 0.001;
-    var dt = Math.min((now - lastT) * 0.001, 0.05);
-    lastT = now;
-
-    // shape morph interpolation
-    if (shapeBlend < 1) shapeBlend = Math.min(1, shapeBlend + dt * 1.8);
-    if (shapeBlend >= 1 && shapeFrom !== shapeTo) shapeFrom = shapeTo;
-    var blend = shapeBlend * shapeBlend * (3 - 2 * shapeBlend);
-
-    camYaw += (targetYaw + (reduceMotion ? 0 : Math.sin(tSec * 0.22) * 0.2) - camYaw) * 0.05;
-    camPitch += (targetPitch - camPitch) * 0.05;
-
-    ctx.clearRect(0, 0, W, H);
-
-    var c = fieldCenter();
-    var scale = fieldScale();
-    var yaw = camYaw + (reduceMotion ? 0 : tSec * 0.14);
-    var pitch = camPitch;
-    var aRGB = accentRGB();
-    var a2RGB = accent2RGB();
-    var fA = SHAPES[shapeFrom], fB = SHAPES[shapeTo];
-
-    // soft glow behind the field
-    var g = ctx.createRadialGradient(c.x, c.y, 0, c.x, c.y, scale * 2.4);
-    g.addColorStop(0, "rgba(" + aRGB + ", 0.10)");
-    g.addColorStop(0.55, "rgba(" + aRGB + ", 0.03)");
-    g.addColorStop(1, "rgba(" + aRGB + ", 0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, W, H);
-
-    // build morphed lattice
-    for (var i = 0; i <= NU; i++) {
-      var u = i / NU;
-      for (var j = 0; j <= NV; j++) {
-        var v = j / NV;
-        var pa = fA(u, v);
-        var pb = fB(u, v);
-        var x = pa[0] + (pb[0] - pa[0]) * blend;
-        var y = pa[1] + (pb[1] - pa[1]) * blend;
-        var z = pa[2] + (pb[2] - pa[2]) * blend;
-        var pr = project(x, y, z, yaw, pitch, scale, c.x, c.y);
-        gridPts[i][j][0] = pr.x;
-        gridPts[i][j][1] = pr.y;
-        gridPts[i][j][2] = pr.z;
-      }
-    }
-
-    // wireframe lines (every 2nd line each way)
-    ctx.lineCap = "round";
-    var USTEP = 2;
-    function depthAlpha(z) {
-      var t = 1 - Math.max(0, Math.min(1, (z + 1.3) / 2.4));
-      return 0.10 + t * 0.42;
-    }
-    // u-lines
-    for (var lj = 0; lj <= NV; lj += USTEP) {
-      for (var li = 0; li < NU; li++) {
-        var p1 = gridPts[li][lj], p2 = gridPts[li + 1][lj];
-        var zAvg = (p1[2] + p2[2]) / 2;
-        var al = depthAlpha(zAvg);
-        ctx.strokeStyle = "rgba(" + aRGB + ", " + al.toFixed(3) + ")";
-        ctx.lineWidth = 0.7 + (1 - al) * 0.9;
-        ctx.beginPath();
-        ctx.moveTo(p1[0], p1[1]);
-        ctx.lineTo(p2[0], p2[1]);
-        ctx.stroke();
-      }
-    }
-    // v-lines
-    for (var li2 = 0; li2 <= NU; li2 += USTEP) {
-      for (var lj2 = 0; lj2 < NV; lj2++) {
-        var q1 = gridPts[li2][lj2], q2 = gridPts[li2][lj2 + 1];
-        var zAvg2 = (q1[2] + q2[2]) / 2;
-        var al2 = depthAlpha(zAvg2);
-        ctx.strokeStyle = "rgba(" + aRGB + ", " + (al2 * 0.85).toFixed(3) + ")";
-        ctx.lineWidth = 0.7 + (1 - al2) * 0.8;
-        ctx.beginPath();
-        ctx.moveTo(q1[0], q1[1]);
-        ctx.lineTo(q2[0], q2[1]);
-        ctx.stroke();
-      }
-    }
-
-    // glowing nodes at lattice crossings
-    for (var ni = 0; ni <= NU; ni += 4) {
-      for (var nj = 0; nj <= NV; nj += 4) {
-        var np = gridPts[ni][nj];
-        var na = depthAlpha(np[2]);
-        ctx.fillStyle = "rgba(" + a2RGB + ", " + (na * 1.5).toFixed(3) + ")";
-        ctx.beginPath();
-        ctx.arc(np[0], np[1], 1.5 + na * 1.4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    // drifting dust points in 3D
-    for (var k = 0; k < dust.length; k++) {
-      var d = dust[k];
-      if (!reduceMotion) d.th += d.sp * 0.01;
-      var dx = d.r * Math.sin(d.ph) * Math.cos(d.th);
-      var dy = d.r * Math.cos(d.ph);
-      var dz = d.r * Math.sin(d.ph) * Math.sin(d.th);
-      var dp = project(dx, dy, dz, yaw * 0.8, pitch * 0.6, scale, c.x, c.y);
-      ctx.fillStyle = "rgba(" + a2RGB + ", " + (0.22 + 0.4 * dp.s).toFixed(3) + ")";
-      ctx.beginPath();
-      ctx.arc(dp.x, dp.y, d.size * dp.s, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // click pulses
-    for (var pi = pulses.length - 1; pi >= 0; pi--) {
-      var pl = pulses[pi];
-      pl.r += 5;
-      pl.a *= 0.92;
-      ctx.strokeStyle = "rgba(" + aRGB + ", " + pl.a.toFixed(3) + ")";
-      ctx.lineWidth = 1.2;
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, pl.r, 0, Math.PI * 2);
-      ctx.stroke();
-      if (pl.a < 0.03) pulses.splice(pi, 1);
-    }
-
-    requestAnimationFrame(frame);
-  }
-  requestAnimationFrame(frame);
 })();

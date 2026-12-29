@@ -22,7 +22,7 @@
   --accent-rgb: 201, 255, 59;
   --accent-ink: #080a07;
   --accent-2-rgb: 85, 224, 255;
-  --section-bg: rgba(8, 10, 7, 0.76);
+  --section-bg: rgba(8, 10, 7, 0.60);
   --grid-line: rgba(255, 255, 255, 0.045);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
   --radius: 4px;
@@ -43,7 +43,7 @@ html[data-theme="light"] {
   --accent-rgb: 70, 106, 0;
   --accent-ink: #0c1200;
   --accent-2-rgb: 11, 122, 138;
-  --section-bg: rgba(240, 239, 230, 0.80);
+  --section-bg: rgba(240, 239, 230, 0.70);
   --grid-line: rgba(17, 20, 14, 0.055);
   --shadow: 0 24px 70px rgba(30, 30, 10, 0.16);
 }
@@ -75,7 +75,11 @@ code {
 .mono { font-family: var(--font-mono); }
 .muted { color: var(--muted); }
 
-/* ---------- Full-page 3D field + blueprint grid ---------- */
+/* ---------- Full-page WebGL field + blueprint grid ---------- */
+html.no-webgl body::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at 71% 47%, rgba(var(--accent-rgb), 0.16), transparent 55%);
+}
 .bg-canvas {
   position: fixed; inset: 0; width: 100vw; height: 100vh;
   z-index: 0; pointer-events: none;
@@ -310,19 +314,23 @@ html[data-theme="light"] .icon-moon { display: none; }
 }
 .filter-btn.active, .filter-btn:hover { border-color: var(--accent); color: var(--accent); }
 
-.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; perspective: 1500px; }
 .work-card {
   position: relative; overflow: hidden; padding: 30px 28px 26px;
   border: 1px solid var(--line); border-radius: var(--radius);
   background: var(--panel);
   display: flex; flex-direction: column; gap: 12px;
-  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  --rx: 0deg; --ry: 0deg; --ty: 0px;
+  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(var(--ty));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: border-color 0.25s, background 0.25s, transform 0.2s ease-out;
 }
 .work-card::before {
   content: ""; position: absolute; left: 0; top: 0; height: 2px; width: 0;
   background: var(--accent); transition: width 0.35s ease;
 }
-.work-card:hover { border-color: var(--line-strong); background: var(--panel-strong); transform: translateY(-3px); }
+.work-card:hover { border-color: var(--line-strong); background: var(--panel-strong); --ty: -4px; }
 .work-card:hover::before { width: 100%; }
 .work-watermark {
   position: absolute; right: 14px; bottom: -18px;
