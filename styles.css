@@ -22,7 +22,7 @@
   --accent-rgb: 201, 255, 59;
   --accent-ink: #080a07;
   --accent-2-rgb: 85, 224, 255;
-  --section-bg: rgba(8, 10, 7, 0.60);
+  --section-bg: rgba(8, 10, 7, 0.42);
   --grid-line: rgba(255, 255, 255, 0.045);
   --shadow: 0 24px 70px rgba(0, 0, 0, 0.5);
   --radius: 4px;
@@ -43,7 +43,7 @@ html[data-theme="light"] {
   --accent-rgb: 70, 106, 0;
   --accent-ink: #0c1200;
   --accent-2-rgb: 11, 122, 138;
-  --section-bg: rgba(240, 239, 230, 0.70);
+  --section-bg: rgba(240, 239, 230, 0.58);
   --grid-line: rgba(17, 20, 14, 0.055);
   --shadow: 0 24px 70px rgba(30, 30, 10, 0.16);
 }
@@ -87,9 +87,10 @@ html.no-webgl body::before {
 .bg-grid {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
+    radial-gradient(circle at 71% 47%, rgba(var(--accent-rgb), 0.10), transparent 44%),
     linear-gradient(var(--grid-line) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 80px 80px;
+  background-size: 100% 100%, 80px 80px, 80px 80px;
   mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 12%, #000 88%, transparent 100%);
 }
